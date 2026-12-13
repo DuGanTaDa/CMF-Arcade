@@ -74,7 +74,7 @@ export function receiver(request, nextEvent) {
   async function running() {
     const state = await request(PING,Uint8Array.of(0))
     if (state.length!==3 || state[0] || state[1]>=16 || !(state[2]&1) || (state[2]&2))
-      throw Error('Open the FMC Doom setup screen on your watch, then reconnect.')
+      throw Error('Open the CMF Doom setup screen on your watch, then reconnect.')
     return state[1]
   }
   async function identify(pack) {
@@ -86,11 +86,11 @@ export function receiver(request, nextEvent) {
     // The DWP4 handshake verifies the exact pack tag before any transfer.
     const h = data.subarray(1)
     const name = td.decode(h.slice(8,32)).replace(/\0+$/,'')
-    const matches = name === pack.app || (pack.app === 'doom-arcade' && name === 'FMC Doom')
+    const matches = name === pack.app || (pack.app === 'doom-arcade' && (name === 'CMF Doom' || name === 'FMC Doom'))
     if (data[0] || h.length!==64 || td.decode(h.slice(0,4))!=='WP2A' ||
         view(h).getUint16(4,true)!==1 || h[6]!==0 ||
         !matches || view(h).getUint32(32,true)<pack.version)
-      throw Error('The running app does not match this pack. Open FMC Doom on your watch.')
+      throw Error('The running app does not match this pack. Open CMF Doom on your watch.')
     slot = active
     return slot
   }
