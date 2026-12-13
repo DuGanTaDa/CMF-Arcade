@@ -29,20 +29,13 @@ export function chunks(i,bytes) {
 }
 
 export async function install(link, pack, load, report = () => {}, signal) {
-  let total = validate(pack)
+  const total = validate(pack)
   let completed = 0, reused = 0
   const check = () => signal?.throwIfAborted()
   check()
   await link.identify(pack)
   const tag = await link.ask(enc.encode('DWP4?'))
-  // The first 40 banks are shared. The final table contains build-specific addresses.
-  const expected = hex(tag)
-  if (expected !== pack.tag) {
-    const table = pack.tables?.[expected]
-    if (!table) throw Error('The watch expects different data. Check the app version.')
-    pack = {...pack, tag: expected, files: [...pack.files.slice(0, 40), table]}
-    total = validate(pack)
-  }
+  if (hex(tag) !== pack.tag) throw Error('The watch expects different data. Check the app version.')
   async function status(op, i) {
     check()
     const reply = await link.ask(Uint8Array.of(0xda, op, i))

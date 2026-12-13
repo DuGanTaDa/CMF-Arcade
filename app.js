@@ -1,5 +1,5 @@
-import {connect} from './channel.js'
-import {install,validate} from './transfer.js?v=qr4'
+import {connect} from './channel.js?v=stable4'
+import {install,validate} from './transfer.js'
 import {simulation} from './demo.js'
 const el=id=>document.getElementById(id)
 const main=el('primary'), secondary=el('secondary')

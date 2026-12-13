@@ -83,10 +83,11 @@ export function receiver(request, nextEvent) {
       throw Error('A CMF Watch Pro 2 with a compatible FMC loader is required.')
     const active = await running()
     const data = await request(INFO,Uint8Array.of(active))
+    // The DWP4 handshake verifies the exact pack tag before any transfer.
     const h = data.subarray(1)
     if (data[0] || h.length!==64 || td.decode(h.slice(0,4))!=='WP2A' ||
         view(h).getUint16(4,true)!==1 || h[6]!==0 ||
-        td.decode(h.slice(8,32)).replace(/\0+$/,'')!==pack.app || view(h).getUint32(32,true)!==pack.version)
+        td.decode(h.slice(8,32)).replace(/\0+$/,'')!==pack.app || view(h).getUint32(32,true)<pack.version)
       throw Error('The running app does not match this pack. Open the v4 app on your watch.')
     slot = active
     return slot
