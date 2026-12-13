@@ -168,5 +168,11 @@
       "bytes": 78224,
       "sha256": "5ce94a483a0e77fdf7bea00bf5164f8b63b62a88112aa6fbb6c7b106a004d82a"
     }
-  ]
+  ],
+  "tables": {
+    "db43fe202cba1d8a63d8c1b398556ea288a48e4fe275e45f14209a7fb2e63fcc": {
+      "bytes": 78234,
+      "sha256": "4a140deeb39e1d420b8217ce4b23b02a3a00713c052062a70dca5988d7849128"
+    }
+  }
 }
