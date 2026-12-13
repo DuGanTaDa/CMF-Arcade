@@ -2,7 +2,6 @@ import {connect} from './channel.js'
 import {install,validate} from './transfer.js'
 import {simulation} from './demo.js'
 const el=id=>document.getElementById(id)
-const fixedFour=new URLSearchParams(location.search).get('mode')==='force4'
 const main=el('primary'), secondary=el('secondary')
 let state='home', game, available=false, session, abort, demo, generation=0
 const mb=n=>(n/1000000).toFixed(2)+' MB'
@@ -26,7 +25,7 @@ function home(message='') {
   demo=session=null
   el('device').className=''
   el('connection').textContent='Watch disconnected'
-  el('edition').textContent=available?(fixedFour?'FIXED 4':'V4.1'):'DEMO'
+  el('edition').textContent=available?'FIXED 4':'DEMO'
   el('progress').hidden=true
   el('description').textContent='Install game data once, then play offline on your watch.'
   show('home',available?'Connect watch':'Try demo',available?'Try demo':'Setup guide',message)
@@ -40,7 +39,7 @@ async function start(isDemo) {
       session=demo
     } else {
 
-      const link=await connect(()=>{if(run===generation || state==='sending'){home('Connection lost. Reconnect to resume.')}},{fixedFour})
+      const link=await connect(()=>{if(run===generation || state==='sending'){home('Connection lost. Reconnect to resume.')}},{fixedFour:true})
       if(run!==generation) return link.close()
       const path=game.pack
       session={link,load:async(f,signal)=>new Uint8Array(await (await get(path+f.sha256+'.bin',signal)).arrayBuffer())}
@@ -94,7 +93,7 @@ async function send() {
       }
       el('size').textContent=mb(p.bytes)+' / '+mb(p.total)+speed
       if (!demo) {
-        const mode=fixedFour?'Fixed 4-packet mode':p.width===1?'Single packet mode':'Up to '+p.width+' packets in flight'
+        const mode='Fixed 4-packet mode'
         el('notice').textContent=mode+' · Keep the watch nearby.'
       }
       document.querySelector('progress').value=value
