@@ -74,3 +74,17 @@ h2{font-size:72px;margin:10px 0}p{font-size:16px}#actions{margin-top:20px;gap:8p
 }
 @media(max-width:390px){.intro{align-items:start;flex-direction:column;gap:14px}#actions{flex-wrap:wrap}#primary{flex:1;white-space:nowrap}#secondary{padding:0 9px}.brand{font-size:17px}}
 
+
+#previews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;margin:20px 0 54px;padding:0}
+#previews li{margin:0;min-height:178px;border-radius:16px;border:1px solid #ffffff20;padding:22px;display:flex;flex-direction:column;align-items:start;justify-content:space-between;background:linear-gradient(90deg,#0c0912dc,transparent 90%),linear-gradient(0deg,#0c0912b0,transparent 55%),var(--art) right center/cover no-repeat,var(--sky)}
+#previews span{background:#100f18aa;border:1px solid #ffffff38;padding:5px 9px;border-radius:6px;font:600 11px "Segoe UI",sans-serif;letter-spacing:1.2px;text-transform:uppercase}
+#previews h4{font:400 clamp(36px,4vw,52px)/1 Impact,"Arial Black",sans-serif;text-transform:uppercase;text-shadow:0 3px 0 #100c19aa}
+.doom2{--art:url(landscape.svg);--sky:#872b24}
+.rayman{--art:url(grove.svg);--sky:linear-gradient(#067aa4,#70ebd3 65%,#fcc96c)}
+.quake{--art:url(keep.svg);--sky:linear-gradient(#241d53,#ad64ce 62%,#ff986b)}
+@media(max-width:760px){
+.controls{margin-bottom:32px}
+#previews{grid-template-columns:1fr;gap:12px;margin:16px 0 32px}
+#previews li{padding:18px;min-height:148px;background-position:center,center,right 45%}
+#previews h4{font-size:40px}
+}

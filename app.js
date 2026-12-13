@@ -115,6 +115,18 @@ window.addEventListener('pagehide',()=>home())
 main.disabled=true
 try {
   const catalog=await (await get('catalog.json')).json()
+  const previews=el('previews')
+  for (const item of catalog.filter(item=>!item.pack)) {
+    const card=document.createElement('li')
+    card.className=item.id
+    const title=document.createElement('h4')
+    title.textContent=item.title
+    const status=document.createElement('span')
+    status.textContent='Planned'
+    card.append(status,title)
+    previews.append(card)
+  }
+  el('upcoming').hidden=!previews.childElementCount
   game=catalog.find(g=>g.id==='doom')
   validate(await (await get(game.pack+'manifest.json')).json())
   available=true
