@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101013">
+<title>Wrist Arcade · Game installer</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./logo.svg">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><nav><div class="brand"><img src="./logo.svg" alt="" width="38" height="38">Wrist Arcade</div>
+<button id="help"><span>?</span> Setup guide</button></nav></header>
+<main>
+<div class="intro"><h1>Game library</h1><div id="device"><i></i><span id="connection">Watch disconnected</span></div></div>
+<section class="hero" aria-label="DOOM installer">
+<div class="landscape"></div><img class="watch" src="./watch.svg" alt="Illustration of a round watch showing a pixel art fortress">
+<div class="copy">
+<div class="meta"><b id="edition">V4.1</b> <span id="model">CMF WATCH PRO 2</span></div>
+<h2>DOOM</h2>
+<p id="description">Install game data once, then play offline on your watch.</p>
+<div id="progress" hidden><div class="row"><span id="stage"></span><strong id="percent"></strong></div>
+<progress max="100" value="0" aria-label="Installation progress"></progress><div id="size"></div></div>
+<div id="actions">
+<button id="primary"><span id="action">Connect watch</span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button id="secondary">Try demo</button></div>
+<div id="notice" role="status"></div>
+</div></section>
+<div class="sub"><h3>On the roadmap</h3><span>02 TITLES</span></div>
+<section class="grid" id="library" aria-label="Planned games"></section>
+<footer><span>WRIST ARCADE &nbsp; / &nbsp; V4</span><span>Independent project</span></footer>
+</main>
+<dialog id="guide"><form method="dialog"><button aria-label="Close">×</button></form>
+<h3>Set up your watch</h3>
+<p>You need the DOOM Arcade v4 app on your watch. The website supplies the game data.</p>
+<ol><li>Open the compatible game app on your CMF Watch Pro 2 and leave setup on screen.</li>
+<li>Use Chrome or Edge with Web Bluetooth. Tap <b>Connect watch</b> and choose your watch.</li>
+<li>Tap <b>Install data</b>. Keep both screens open. If disconnected, reconnect to resume from the last verified file.</li>
+<li>Once the watch confirms completion, close and reopen the game to play offline.</li></ol>
+<small>Try demo simulates the installation without connecting to a watch. No watch ID or channel key is saved.</small></dialog>
+</body></html>
