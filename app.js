@@ -102,6 +102,7 @@ async function send() {
 }
 function guide(){el('guide').showModal()}
 el('help').onclick=guide
+el('how').onclick=guide
 main.onclick=()=>{
   if(state==='home') start()
   else if(state==='ready') send()

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101013">
 <title>CMF Arcade · Game installer</title>
-<link rel="stylesheet" href="./style.css?v=cmf2">
+<link rel="stylesheet" href="./style.css?v=cmf3">
 <link rel="icon" href="./logo.svg">
-<script type="module" src="./app.js?v=cmf2"></script>
+<script type="module" src="./app.js?v=cmf3"></script>
 </head>
 <body>
 <header><nav><div class="brand"><img src="./logo.svg" alt="" width="38" height="38">CMF Arcade</div>
@@ -26,6 +26,12 @@
 <button id="secondary" hidden></button></div>
 <div id="notice" role="status"></div>
 </div></section>
+<section class="manual" aria-labelledby="manual-title">
+<div><h3 id="manual-title">Need the watch app?</h3>
+<p>Already installed CMF Doom from the FMC App Store? Open it on your watch and select <b>Connect watch</b> above.</p></div>
+<div class="manual-actions"><a class="download" href="./games/CMF%20Doom.wp2app" download="CMF Doom.wp2app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download CMF Doom</a>
+<button id="how" aria-haspopup="dialog">How to install</button></div>
+</section>
 <section class="controls" aria-labelledby="controls-title">
 <div class="instructions">
 <h3 id="controls-title">DOOM controls</h3>
@@ -47,10 +53,18 @@
 <ul id="previews"></ul>
 </section>
 </main>
-<dialog id="guide"><form method="dialog"><button aria-label="Close">×</button></form>
-<h3>Set up your watch</h3>
-<p>Start with CMF Doom installed on your watch. CMF Arcade adds the game data for offline play.</p>
-<ol><li>Open CMF Doom and leave the QR code on screen.</li>
+<dialog id="guide" aria-labelledby="guide-title"><form method="dialog"><button aria-label="Close">×</button></form>
+<h3 id="guide-title">Set up CMF Doom</h3>
+<p>Already installed the app from the FMC App Store? Skip to <b>Install game data</b>.</p>
+<h4>Install the watch app manually</h4>
+<p>You need a CMF Watch Pro 2 with FMC-compatible firmware and the App Loader. If your watch still uses stock firmware, start with the <a href="https://fmc.tools/apps" target="_blank" rel="noopener noreferrer">FMC Apps setup guide</a>.</p>
+<a class="download" href="./games/CMF%20Doom.wp2app" download="CMF Doom.wp2app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download CMF Doom</a>
+<ol><li>Save <b>CMF Doom.wp2app</b> on the device you’ll use to connect to your watch.</li>
+<li>Close Nothing X. Open <a href="https://fmc.tools/" target="_blank" rel="noopener noreferrer">FMC</a> in Chrome or Edge with Web Bluetooth and connect your watch.</li>
+<li>Open the connected watch panel and select <b>Developer</b>. Under <b>Local build</b>, choose <b>Pick a file</b> and select the downloaded file.</li>
+<li>Check that FMC shows <b>CMF Doom</b>, then select <b>Install</b>. Wait for confirmation, close the FMC tab and return here.</li></ol>
+<h4>Install game data</h4>
+<ol><li>On your watch, open <b>Apps → CMF Doom</b> and leave the QR code on screen.</li>
 <li>Use Chrome or Edge with Web Bluetooth. Tap <b>Connect watch</b> and choose your watch.</li>
 <li>Tap <b>Install data</b>. Keep both screens open. If disconnected, reconnect to resume from the last verified file.</li>
 <li>Once the watch confirms completion, close and reopen the game to play offline.</li></ol>
