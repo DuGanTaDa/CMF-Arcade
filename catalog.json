@@ -1,5 +1,6 @@
 [
   {"id":"doom","title":"DOOM","year":"1993","pack":"packs/doom/","app":"doom-arcade","version":4},
+  {"id":"pocket-gbc","title":"Pocket GBC","app":"Pocket GBC","version":6},
   {"id":"doom2","title":"DOOM II","year":"1994"},
   {"id":"rayman","title":"Rayman","year":"1995"},
   {"id":"quake","title":"Quake","year":"1996"}

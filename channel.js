@@ -1,6 +1,6 @@
 // FMC ABI app channel only. No app installation, pairing changes, or firmware commands.
 import {enc} from './transfer.js'
-import {dataPipeline} from './pipeline.js'
+import {dataPipeline} from './pipeline.js?v=arcade6'
 const INFO=0x90a0, MSG=0x90a5, PING=0x90a7, EVENT=0xb0a6
 const iv = Uint8Array.of(80,81,82,83,84,85,86,87,96,97,98,99,100,101,102,90)
 const td = new TextDecoder()
@@ -13,7 +13,7 @@ const chars = {
   control:'77d4ff01-2fe2-2334-0d35-9ccd078f529c', response:'77d4ff02-2fe2-2334-0d35-9ccd078f529c',
   ready:'02f00000-0000-0000-0000-00000000ffe2'
 }
-function crc(bytes) {
+export function crc(bytes) {
   let x = 0xffffffff
   for (const b of bytes) {
     x ^= b
@@ -70,14 +70,16 @@ async function timed(promise, ms=7000) {
 }
 
 export function receiver(request, nextEvent) {
-  let slot
+  let slot, pocket=false
   async function running() {
     const state = await request(PING,Uint8Array.of(0))
     if (state.length!==3 || state[0] || state[1]>=16 || !(state[2]&1) || (state[2]&2))
-      throw Error('Open the CMF Doom setup screen on your watch, then reconnect.')
+      throw Error(pocket ? 'Open the Pocket GBC library on your watch, then reconnect.' :
+        'Open the CMF Doom setup screen on your watch, then reconnect.')
     return state[1]
   }
   async function identify(pack) {
+    pocket = pack.app==='Pocket GBC'
     const stub = await request(INFO,Uint8Array.of(254))
     if (![6,7].includes(stub.length) || stub[0] || (stub.length===7 && stub[6]!==1))
       throw Error('A CMF Watch Pro 2 with a compatible FMC loader is required.')
@@ -90,7 +92,8 @@ export function receiver(request, nextEvent) {
     if (data[0] || h.length!==64 || td.decode(h.slice(0,4))!=='WP2A' ||
         view(h).getUint16(4,true)!==1 || h[6]!==0 ||
         !matches || view(h).getUint32(32,true)<pack.version)
-      throw Error('The running app does not match this pack. Open CMF Doom on your watch.')
+      throw Error(pocket ? 'Open the Pocket GBC v6 library on your watch.' :
+        'The running app does not match this pack. Open CMF Doom on your watch.')
     slot = active
     return slot
   }
@@ -106,13 +109,14 @@ export function receiver(request, nextEvent) {
   }
   async function ask(msg) {
     await send(msg)
-    const end=Date.now()+30000
+    const end=Date.now()+(pocket ? (msg[0]===68 ? 90000 : 8000) : 30000)
     while(Date.now()<end) {
       const evt = await nextEvent()
-      if (evt && evt.length>2 && evt[1]===slot) return evt.slice(2)
+      if (evt && evt.length>2 && evt[1]===slot && (!pocket || td.decode(evt.slice(2,5))!=='GBC')) return evt.slice(2)
       if (await running()!==slot) throw Error('The running app changed. Reopen setup.')
     }
-    throw Error('No response from setup. Check the watch and reconnect.')
+    throw Error(pocket ? 'Return to the Pocket GBC library and reconnect.' :
+      'No response from setup. Check the watch and reconnect.')
   }
   async function synchronize() {
     if (await running()!==slot) throw Error('The running app changed. Reopen setup.')

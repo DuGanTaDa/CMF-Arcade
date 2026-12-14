@@ -1,4 +1,5 @@
-import {connect} from './channel.js?v=stable4'
+import {connect} from './channel.js?v=arcade6'
+import {setupPocket,leavePocket} from './pocket.js?v=arcade6'
 import {install,validate} from './transfer.js'
 const el=id=>document.getElementById(id)
 const main=el('primary'), secondary=el('secondary')
@@ -11,6 +12,7 @@ async function get(path, signal) {
 }
 function show(next, label, second, notice='') {
   state=next
+  el('gbc-tab').disabled=next==='sending' || (next==='busy' && available)
   el('action').textContent=label
   main.disabled=next==='busy' || next==='sending'
   secondary.textContent=second
@@ -100,7 +102,20 @@ async function send() {
     home(abort.signal.aborted?'Stopped. Reconnect to resume.':err.message)
   }
 }
-function guide(){el('guide').showModal()}
+function guide(){el(el('gbc-panel').hidden?'guide':'gbc-help').showModal()}
+el('gbc-how').onclick=guide
+
+function selectGame(pocket) {
+  if (pocket===!el('gbc-panel').hidden || state==='sending' || (state==='busy' && available) || !leavePocket()) return
+  home()
+  el('doom-panel').hidden=pocket
+  el('gbc-panel').hidden=!pocket
+  el('doom-tab').setAttribute('aria-pressed',String(!pocket))
+  el('gbc-tab').setAttribute('aria-pressed',String(pocket))
+  history.replaceState(null,'',pocket?'#pocket-gbc':'#doom')
+}
+el('doom-tab').onclick=()=>selectGame(false)
+el('gbc-tab').onclick=()=>selectGame(true)
 el('help').onclick=guide
 el('how').onclick=guide
 main.onclick=()=>{
@@ -117,7 +132,7 @@ main.disabled=true
 try {
   const catalog=await (await get('catalog.json')).json()
   const previews=el('previews')
-  for (const item of catalog.filter(item=>!item.pack)) {
+  for (const item of catalog.filter(item=>!item.app)) {
     const card=document.createElement('li')
     card.className=item.id
     const title=document.createElement('h4')
@@ -129,8 +144,10 @@ try {
   }
   el('upcoming').hidden=!previews.childElementCount
   game=catalog.find(g=>g.id==='doom')
+  setupPocket(catalog.find(item=>item.id==='pocket-gbc'))
   validate(await (await get(game.pack+'manifest.json')).json())
   available=true
   home()
 } catch {home()}
-
+el('gbc-tab').disabled=false
+if (location.hash==='#pocket-gbc') selectGame(true)

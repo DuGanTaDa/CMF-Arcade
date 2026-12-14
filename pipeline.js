@@ -92,8 +92,13 @@ export function dataPipeline({write, sendOne, synchronize, ackTimeout=3000, fixe
   async function sendPackets(packets, progress, signal) {
     if (active) throw Error('A watch transfer is already running.')
     const file=packets[0]?.[2]
-    if (!packets.length || !packets.every((p,i)=>p[0]===0xda && p[1]===1 && p[2]===file &&
-        p.length>5 && p.length<=125 && (p[3] | p[4]<<8)===i))
+    const rom=packets[0]?.[0]===0x44
+    const valid=rom
+      ? packets.every((p,i)=>p.length>4 && p.length<=128 && p[0]===0x44 &&
+          (p[1] | p[2]<<8 | p[3]<<16)===i)
+      : packets.every((p,i)=>p[0]===0xda && p[1]===1 && p[2]===file &&
+        p.length>5 && p.length<=125 && (p[3] | p[4]<<8)===i)
+    if (!packets.length || !valid)
       throw Error('Only numbered data from a single file can be pipelined.')
     if (fixedFour) return fixedBatches(packets,progress,signal)
     let cursor=0, done=0
