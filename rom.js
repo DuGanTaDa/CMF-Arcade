@@ -17,7 +17,7 @@ export function cartridge(name,bytes) {
 }
 
 export function packets(slot,rom) {
-  if (![1,2].includes(slot)) throw Error('Select a library slot.')
+  if (![1,2,3,4].includes(slot)) throw Error('Select a library slot.')
   const header = new Uint8Array(13)
   header.set(encode('ROM4'))
   header[4]=slot
@@ -36,10 +36,11 @@ export function packets(slot,rom) {
 
 export async function library(link) {
   const bytes=await link.ask(encode('LIST'))
-  if (bytes.length!==54 || decode(bytes.slice(0,4))!=='LIB6')
-    throw Error('Open the Pocket GBC v6 library and reconnect.')
+  const magic=decode(bytes.slice(0,4))
+  if (!(bytes.length===100 && magic==='LIB8' || bytes.length===54 && magic==='LIB6'))
+    throw Error('Open the Pocket GBC library and reconnect.')
   const data=view(bytes)
-  const slots=[8,31].map(offset=>({
+  const slots=(magic==='LIB8'?[8,31,54,77]:[8,31]).map(offset=>({
     size:data.getUint32(offset,true),
     checksum:data.getUint32(offset+4,true),
     title:decode(bytes.slice(offset+8,offset+23)) || 'Untitled'

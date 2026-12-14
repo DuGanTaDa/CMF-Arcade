@@ -1,5 +1,5 @@
 import {connect} from './channel.js?v=arcade6'
-import {cartridge,library,upload,remove,MAX} from './rom.js?v=arcade6'
+import {cartridge,library,upload,remove,MAX} from './rom.js?v=arcade8'
 
 const el = id => document.getElementById('gbc-'+id)
 const size = n => n>=2**20 ? n/2**20+' MiB' : n/1024+' KiB'
@@ -39,7 +39,7 @@ function render() {
     : '.gb or .gbc · up to '+size(catalog?.limit ?? MAX)
   const slots=el('slots')
   slots.replaceChildren()
-  for (const id of [1,2]) {
+  for (let id=1;id<=(catalog?.slots.length ?? 4);id++) {
     const item=catalog?.slots[id-1]
     const row=document.createElement('div')
     row.className='slot'+(id===selected?' selected':'')
@@ -102,11 +102,11 @@ el('connect').onclick=()=>run(async()=>{
     reset()
     status('Watch disconnected. Open the library and reconnect.',true)
     render()
-  })
+  },{fixedFour:true})
   await link.identify(game)
   catalog=await library(link)
   const empty=catalog.slots.findIndex(item=>!item.size)
-  if (empty>=0) selected=empty+1
+  selected=empty>=0?empty+1:1
   if (rom?.size>catalog.limit) status('This watch currently accepts up to '+size(catalog.limit)+'.',true)
   else status('Library synced.')
 })

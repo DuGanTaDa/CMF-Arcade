@@ -1,5 +1,5 @@
 import {connect} from './channel.js?v=arcade6'
-import {setupPocket,leavePocket} from './pocket.js?v=arcade6'
+import {setupPocket,leavePocket} from './pocket.js?v=arcade8'
 import {install,validate} from './transfer.js'
 const el=id=>document.getElementById(id)
 const main=el('primary'), secondary=el('secondary')

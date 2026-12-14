@@ -136,10 +136,13 @@ a:focus-visible{outline:3px solid white;outline-offset:3px}
 .cartridge{width:44px;height:48px;border:3px solid #181723;border-radius:5px 10px 5px 5px;background:linear-gradient(135deg,#72f6c5 45%,#ffbf63 45% 65%,#fc6288 65%) center/27px 19px no-repeat,#9084da;box-shadow:3px 3px #080911;margin-bottom:7px}
 #gbc-filename,.slot span{overflow-wrap:anywhere;max-width:100%}
 .gbc-library small{display:block;font-size:14px;color:var(--muted);font-weight:400}
-.slot{height:68px;background:#24242c;border:1px solid transparent;border-radius:10px;display:flex;margin-bottom:12px}
+#gbc-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));column-gap:10px}
+.slot{min-height:68px;background:#24242c;border:1px solid transparent;border-radius:10px;display:flex;margin-bottom:12px}
 .slot.selected{border-color:var(--mint);background:#1e3030}
 .slot button{border:none;text-align:left;padding:0 15px;min-width:0}
 .slot button:first-child{flex:1;justify-content:start;gap:14px}
+.slot:has(.remove){flex-wrap:wrap}
+.slot:has(.remove) button:first-child{flex-basis:155px}
 .slot .remove{font-size:14px;color:#ffac8c}
 #gbc-send{width:100%}
 #gbc-progress,#gbc-status{grid-column:1/-1;margin:18px 0 0;max-width:none}
@@ -162,6 +165,7 @@ a:focus-visible{outline:3px solid white;outline-offset:3px}
   .gbc-library section+section{margin-top:22px}
   #gbc-drop{height:158px;padding:12px}
   .gbc-screen{max-width:230px}
+  #gbc-slots{grid-template-columns:1fr}
   .slot button{padding:0 9px}
   #gbc-drop small{font-size:12px}
 }
