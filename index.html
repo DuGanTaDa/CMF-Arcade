@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101013">
 <title>CMF Arcade · Game installer</title>
-<link rel="stylesheet" href="./style.css?v=arcade8">
+<link rel="stylesheet" href="./style.css?v=arcade9">
 <link rel="icon" href="./logo.svg">
-<script type="module" src="./app.js?v=arcade8"></script>
+<script type="module" src="./app.js?v=arcade9"></script>
 </head>
 <body>
 <header><nav><div class="brand"><img src="./logo.svg" alt="" width="38" height="38">CMF Arcade</div>
@@ -16,7 +16,7 @@
 <div class="intro"><h1>Games</h1><div id="device"><i></i><span id="connection">Watch disconnected</span></div></div>
 <div class="game-picker" role="group" aria-label="Choose game">
 <button id="doom-tab" aria-controls="doom-panel" aria-pressed="true">DOOM</button>
-<button id="gbc-tab" aria-controls="gbc-panel" aria-pressed="false" disabled>Pocket GBC</button>
+<button id="gbc-tab" aria-controls="gbc-panel" aria-pressed="false" disabled>CMF GBC</button>
 </div>
 <div id="doom-panel">
 <section class="hero" aria-label="DOOM installer">
@@ -54,14 +54,14 @@
 </div>
 </section>
 </div>
-<section id="gbc-panel" aria-label="Pocket GBC" hidden>
+<section id="gbc-panel" aria-label="CMF GBC" hidden>
 <div class="gbc-hero">
   <div>
-    <h2>Pocket <span>GBC</span></h2>
-    <p id="gbc-guide">Open the Pocket GBC library on your watch, then connect over Bluetooth.</p>
+    <h2>CMF <span>GBC</span></h2>
+    <p id="gbc-guide">Open the CMF GBC library on your watch, then connect over Bluetooth.</p>
     <button id="gbc-connect" disabled>Connect watch</button>
   </div>
-  <div class="gbc-watch"><img src="./pocket.png" alt="Pocket GBC running Dawn with up, down, A and B touch controls"></div>
+  <div class="gbc-watch"><img src="./pocket.png" alt="CMF GBC running Dawn with up, down, A and B touch controls"></div>
 </div>
 <div class="gbc-library">
   <section>
@@ -69,7 +69,7 @@
     <button id="gbc-drop">
       <span class="cartridge" aria-hidden="true"></span>
       <strong id="gbc-filename">Drop a ROM or browse</strong>
-      <small id="gbc-details">.gb or .gbc · up to 2 MiB</small>
+      <small id="gbc-details">.gb or .gbc · up to 8 MiB</small>
     </button>
     <input hidden type="file" accept=".gb,.gbc" id="gbc-file">
   </section>
@@ -83,13 +83,13 @@
 </div>
 <section class="manual">
   <div><h3>Need the watch app?</h3>
-  <p>Pocket GBC v8 plays game audio through the watch speaker. Add your own games to four slots. Tap Install QR in the watch library to reopen this page.</p></div>
-  <div class="manual-actions"><a class="download" href="./games/Pocket%20GBC.wp2app?v=8" download="Pocket GBC.wp2app">Download Pocket GBC</a>
+  <p>CMF GBC v9 plays game audio through the watch speaker. Add your own games to four slots. Tap Install QR in the watch library to reopen this page.</p></div>
+  <div class="manual-actions"><a class="download" href="./games/CMF%20GBC.wp2app?v=9" download="CMF GBC.wp2app">Download CMF GBC</a>
   <button id="gbc-how" aria-haspopup="dialog">How to install</button></div>
 </section>
 <section class="controls">
   <div class="instructions">
-    <h3>Pocket GBC controls</h3>
+    <h3>CMF GBC controls</h3>
     <p>Tap a title in the watch library to play offline.</p>
     <dl>
       <div><dt>Move</dt><dd>Turn the crown for left and right. Tap or hold the arrows for up and down.</dd></div>
@@ -97,7 +97,7 @@
       <div><dt>Save</dt><dd>Tap Menu or press the crown to pause, save or load a state, or return to the library. Battery saves are written when you pause.</dd></div>
     </dl>
   </div>
-  <img class="gbc-screen" src="./starfall.png" alt="Starfall paddle and falling star in Pocket GBC">
+  <img class="gbc-screen" src="./starfall.png" alt="Starfall paddle and falling star in CMF GBC">
 </section>
 </section>
 <section id="upcoming" aria-labelledby="upcoming-title" hidden>
@@ -123,13 +123,13 @@
 </dialog>
 <dialog id="gbc-help" aria-labelledby="gbc-help-title">
 <form method="dialog"><button aria-label="Close">×</button></form>
-<h3 id="gbc-help-title">Set up Pocket GBC</h3>
+<h3 id="gbc-help-title">Set up CMF GBC</h3>
 <p>Use a CMF Watch Pro 2 with an FMC-compatible loader. See the <a href="https://fmc.tools/apps" target="_blank" rel="noopener noreferrer">FMC Apps setup guide</a> for firmware requirements.</p>
-<a class="download" href="./games/Pocket%20GBC.wp2app?v=8" download="Pocket GBC.wp2app">Download Pocket GBC</a>
+<a class="download" href="./games/CMF%20GBC.wp2app?v=9" download="CMF GBC.wp2app">Download CMF GBC</a>
 <ol>
 <li>Close Nothing X and connect to <a href="https://fmc.tools/" target="_blank" rel="noopener noreferrer">FMC</a> in Chrome or Edge.</li>
-<li>Choose Developer → Local build → Pick a file. Select Pocket GBC.wp2app and install it. Close the FMC tab.</li>
-<li>Leave Apps → Pocket GBC open on the watch library. In CMF Arcade, select Connect watch.</li>
+<li>Choose Developer → Local build → Pick a file. Select CMF GBC.wp2app and install it. Close the FMC tab.</li>
+<li>Leave Apps → CMF GBC open on the watch library. In CMF Arcade, select Connect watch.</li>
 <li>Choose a .gb or .gbc ROM and a slot. Keep both screens open until the upload is verified. Removing a ROM keeps its saves.</li>
 </ol>
 <a href="./TotalGB-LICENSE.txt">TotalGB license</a> · <a href="./SDK-LICENSE.txt">SDK license</a>

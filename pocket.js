@@ -1,5 +1,5 @@
-import {connect} from './channel.js?v=arcade6'
-import {cartridge,library,upload,remove,MAX} from './rom.js?v=arcade8'
+import {connect} from './channel.js?v=arcade9'
+import {cartridge,library,upload,remove,MAX} from './rom.js?v=arcade9'
 
 const el = id => document.getElementById('gbc-'+id)
 const size = n => n>=2**20 ? n/2**20+' MiB' : n/1024+' KiB'
@@ -30,7 +30,7 @@ function render() {
     document.getElementById('connection').textContent=catalog?'Watch connected':'Watch disconnected'
     document.getElementById('doom-tab').disabled=busy
   }
-  el('guide').textContent=catalog ? 'Connected · Pocket GBC · '+size(catalog.limit)+' per slot' : guide
+  el('guide').textContent=catalog ? 'Connected · CMF GBC · '+size(catalog.limit)+' per slot' : guide
   el('connect').textContent=catalog ? 'Disconnect' : 'Connect watch'
   el('connect').disabled=busy || !game
   el('drop').disabled=busy

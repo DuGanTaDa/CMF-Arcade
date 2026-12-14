@@ -1,5 +1,5 @@
-import {connect} from './channel.js?v=arcade6'
-import {setupPocket,leavePocket} from './pocket.js?v=arcade8'
+import {connect} from './channel.js?v=arcade9'
+import {setupPocket,leavePocket} from './pocket.js?v=arcade9'
 import {install,validate} from './transfer.js'
 const el=id=>document.getElementById(id)
 const main=el('primary'), secondary=el('secondary')
@@ -112,7 +112,7 @@ function selectGame(pocket) {
   el('gbc-panel').hidden=!pocket
   el('doom-tab').setAttribute('aria-pressed',String(!pocket))
   el('gbc-tab').setAttribute('aria-pressed',String(pocket))
-  history.replaceState(null,'',pocket?'#pocket-gbc':'#doom')
+  history.replaceState(null,'',pocket?'#cmf-gbc':'#doom')
 }
 el('doom-tab').onclick=()=>selectGame(false)
 el('gbc-tab').onclick=()=>selectGame(true)
@@ -130,7 +130,7 @@ secondary.onclick=()=>{
 window.addEventListener('pagehide',()=>home())
 main.disabled=true
 try {
-  const catalog=await (await get('catalog.json')).json()
+  const catalog=await (await get('catalog.json?v=9')).json()
   const previews=el('previews')
   for (const item of catalog.filter(item=>!item.app)) {
     const card=document.createElement('li')
@@ -150,4 +150,4 @@ try {
   home()
 } catch {home()}
 el('gbc-tab').disabled=false
-if (location.hash==='#pocket-gbc') selectGame(true)
+if (['#cmf-gbc','#pocket-gbc'].includes(location.hash)) selectGame(true)

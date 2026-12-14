@@ -1,14 +1,14 @@
-import {crc} from './channel.js?v=arcade6'
+import {crc} from './channel.js?v=arcade9'
 
 const encode = value => new TextEncoder().encode(value)
 const decode = bytes => new TextDecoder().decode(bytes).replace(/\0/g,'').trim()
 const view = bytes => new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength)
-export const MAX = 2**21
+export const MAX = 2**23
 
 export function cartridge(name,bytes) {
   if (!/\.gbc?$/i.test(name)) throw Error('Choose a .gb or .gbc file.')
-  if (bytes.length<32768 || bytes.length>MAX || bytes[328]>6 || bytes.length!==32768*2**bytes[328])
-    throw Error('ROM size must match the header and be between 32 KiB and 2 MiB.')
+  if (bytes.length<32768 || bytes.length>MAX || bytes[328]>8 || bytes.length!==32768*2**bytes[328])
+    throw Error('ROM size must match the header and be between 32 KiB and 8 MiB.')
   if (bytes.slice(308,334).reduce((sum,n)=>sum+n,25)%256)
     throw Error('The cartridge header checksum failed.')
   if (![0,1,2,3,5,6,15,16,17,18,19,25,26,27,28,29,30].includes(bytes[327]) || bytes[329]>5)
@@ -38,7 +38,7 @@ export async function library(link) {
   const bytes=await link.ask(encode('LIST'))
   const magic=decode(bytes.slice(0,4))
   if (!(bytes.length===100 && magic==='LIB8' || bytes.length===54 && magic==='LIB6'))
-    throw Error('Open the Pocket GBC library and reconnect.')
+    throw Error('Open the CMF GBC library and reconnect.')
   const data=view(bytes)
   const slots=(magic==='LIB8'?[8,31,54,77]:[8,31]).map(offset=>({
     size:data.getUint32(offset,true),
