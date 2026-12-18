@@ -88,7 +88,7 @@ export function receiver(request, nextEvent) {
     // The DWP4 handshake verifies the exact pack tag before any transfer.
     const h = data.subarray(1)
     const name = td.decode(h.slice(8,32)).replace(/\0+$/,'')
-    const matches = name === pack.app || (pocket && name === "Pocket GBC") || (pack.app === 'doom-arcade' && (name === 'CMF Doom' || name === 'FMC Doom'))
+    const matches = name === pack.app || (pocket && name === "Pocket GBC") || (pack.app === 'doom-arcade' && ['CMF Doom', 'FMC Doom', 'cmf-doom'].includes(name))
     if (data[0] || h.length!==64 || td.decode(h.slice(0,4))!=='WP2A' ||
         view(h).getUint16(4,true)!==1 || h[6]!==0 ||
         !matches || view(h).getUint32(32,true)<pack.version)

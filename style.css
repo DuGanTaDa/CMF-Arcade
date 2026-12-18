@@ -169,3 +169,6 @@ a:focus-visible{outline:3px solid white;outline-offset:3px}
   .slot button{padding:0 9px}
   #gbc-drop small{font-size:12px}
 }
+.doom-source{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+.doom-source a{display:inline-block;padding:6px 0;color:#ff9866;font-size:14px;text-underline-offset:3px}
+.doom-source a:hover{color:white}

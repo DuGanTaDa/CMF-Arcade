@@ -1,4 +1,4 @@
-import {connect} from './channel.js?v=arcade9'
+import {connect} from './channel.js?v=doom-r5'
 import {setupPocket,leavePocket} from './pocket.js?v=arcade9'
 import {install,validate} from './transfer.js'
 const el=id=>document.getElementById(id)
