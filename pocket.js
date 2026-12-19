@@ -1,4 +1,4 @@
-import {connect} from './channel.js?v=arcade9'
+import {connect} from './channel.js?v=gbc-store1'
 import {cartridge,library,upload,remove,MAX} from './rom.js?v=arcade9'
 
 const el = id => document.getElementById('gbc-'+id)

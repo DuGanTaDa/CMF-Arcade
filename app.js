@@ -1,5 +1,5 @@
 import {connect} from './channel.js?v=doom-r5'
-import {setupPocket,leavePocket} from './pocket.js?v=arcade9'
+import {setupPocket,leavePocket} from './pocket.js?v=gbc-store1'
 import {install,validate} from './transfer.js'
 const el=id=>document.getElementById(id)
 const main=el('primary'), secondary=el('secondary')
