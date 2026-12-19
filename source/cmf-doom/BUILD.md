@@ -15,9 +15,9 @@ rustup component add llvm-tools
 uv run --no-project --python 3.12 --with ziglang==0.13.0 --with pyelftools==0.33 python -B build_app.py --output "CMF Doom.wp2app"
 ~~~
 
-Tested with Windows x64 Rust 1.100.1. Add --revision 4 to rebuild the prior
+Tested with Windows x64 Rust 1.100.1. Revision 6 defaults to guarded input boost renewal. Use --revision 5 for a build without renewal or --revision 4 for the older
 download. For debugging, --debug-elf PATH saves an uncompressed local ELF.
-The build needs network access to CMF Arcade for the 40 data banks. It
+The build reads the local sibling github-pages pack when available, otherwise it fetches the 40 data banks from CMF Arcade. It
 checks bank hashes and a pinned SHA-256 before reconstructing the IWAD
 in memory. It derives tables and instrument settings, compiles the C and
 Rust port, verifies the table tag and compresses the image for the launcher.

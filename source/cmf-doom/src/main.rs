@@ -17,6 +17,8 @@ extern "C" {
     fn pixels() -> *const u8;
     fn palette() -> *const u8;
     fn key(k: i32, down: i32);
+    #[cfg(cmf_dvfs)]
+    fn renew_input_boost();
     fn tick();
     fn query(i: i32) -> i32;
     fn mix16(out: *mut i16, n: i32);
@@ -249,6 +251,8 @@ fn run(a: &'static Api) -> i32 {
     let (mut key_pending, mut release_pending) = (false, false);
     let mut paused = false;
     let mut due = a.now();
+    #[cfg(cmf_dvfs)]
+    let mut boost_at = due;
     let mut frac = 0;
     loop {
         let wait = if paused {
@@ -285,6 +289,8 @@ fn run(a: &'static Api) -> i32 {
                 RESUME => {
                     paused = false;
                     due = a.now();
+                    #[cfg(cmf_dvfs)]
+                    { boost_at = due; }
                 }
                 TOUCH_DOWN if !paused && (held == 0 || release_pending) => {
                     press(held, false);
@@ -330,6 +336,14 @@ fn run(a: &'static Api) -> i32 {
         }
         refill();
         let now = a.now();
+        // Only live levels. The loader pause path already skips this loop.
+        #[cfg(cmf_dvfs)]
+        if now.wrapping_sub(boost_at) >= 450 {
+            boost_at = now;
+            if unsafe { query(6) == 1 && query(3) == 0 } {
+                unsafe { renew_input_boost() };
+            }
+        }
         if (now.wrapping_sub(due) as i32) < 0 {
             continue;
         }

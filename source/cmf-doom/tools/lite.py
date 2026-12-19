@@ -213,6 +213,8 @@ pop {{r4,r5,r9,pc}}
     run(zig,'cc',*target,'-c',L/'lite.s','-o',L/'game.o')
     for p in ['src/lite_hash.c','src/panel.c',DEPS/'tinf/src/tinflate.c']:
         run(zig,'cc',*target,*flags,'-c',p,'-o',L/(Path(p).stem+'.o'))
+    if os.environ.get('CMF_DVFS_TRIAL') == '1':
+        run(zig,'cc',*target,*flags,'-DCMF_DVFS_TRIAL','-c','src/input_boost.c','-o',L/'input_boost.o')
     run(llvm/'llvm-size',L/'game.o')
 
 
@@ -262,6 +264,8 @@ def link():
                  '-Clink-arg=--emit-relocs', '-Clink-arg=-Map=game.map',
                  f'--remap-path-prefix={ROOT}=/build',
                  f'--remap-path-prefix={SDK}=/sdk']
+    if os.environ.get('CMF_DVFS_TRIAL') == '1':
+        rustflags.extend(['--cfg=cmf_dvfs', '-Clink-arg=input_boost.o'])
     env = dict(os.environ, CARGO_ENCODED_RUSTFLAGS='\x1f'.join(rustflags))
     # A parent Cargo build may supply its own output path and jobserver.
     for key in ('CARGO_TARGET_DIR', 'CARGO_MAKEFLAGS', 'MAKEFLAGS', 'WP2_ICON', 'RUSTFLAGS'):

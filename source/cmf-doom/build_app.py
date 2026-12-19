@@ -16,6 +16,9 @@ BASE = 'https://dugantada.github.io/CMF-Arcade/packs/doom/'
 
 
 def fetch(name, limit):
+    local_pack = ROOT.parent.parent/'github-pages/packs/doom'
+    if local_pack.is_dir():
+        return (local_pack/name).read_bytes()
     with urlopen(BASE + name, timeout=45) as response:
         data = response.read(limit + 1)
     if len(data) > limit:
@@ -50,12 +53,13 @@ def download(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sdk', type=Path, default=ROOT/'vendor/sdk')
-    parser.add_argument('--revision', type=int, choices=(4,5), default=5)
+    parser.add_argument('--revision', type=int, choices=(4,5,6), default=6)
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument('--output', type=Path)
     target.add_argument('--assembly', type=Path, help='Emit a relocatable image for FMC Cargo')
     parser.add_argument('--debug-elf', type=Path, help='Retain the linked ELF for local ARM testing')
     args = parser.parse_args()
+    os.environ['CMF_DVFS_TRIAL'] = '1' if args.revision >= 6 else '0'
     deps = ROOT/'vendor'
     os.environ['WP2_SDK'] = str(args.sdk.resolve(strict=True))
     output = (args.output or args.assembly).resolve()

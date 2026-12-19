@@ -1,11 +1,11 @@
-CMF Doom for Watch Pro 2 | Revision 5 | 18 December 2026
+CMF Doom for Watch Pro 2 | Revision 6 | 19 December 2026
 Port and build modifications by DuGanTaDa.
 
 CMF Doom is offered under the GNU General Public License, version 2.
 You may copy, modify and redistribute the program under those terms.
 It comes without warranty. See COPYING.txt for the full license.
 Source and build instructions accompany the download at
-https://dugantada.github.io/CMF-Arcade/source/cmf-doom-r5.zip
+https://dugantada.github.io/CMF-Arcade/source/cmf-doom-r6.zip
 
 PureDOOM by Daivuk and contributors incorporates DOOM by id Software,
 Copyright (C) 1993-1996 by id Software, Inc. The upstream LICENSE is GPLv2.
