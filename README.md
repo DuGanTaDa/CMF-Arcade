@@ -5,7 +5,7 @@ Install CMF Doom and CMF GBC on a CMF Watch Pro 2 and transfer game data from yo
 | App | CMF Arcade | Watch app download |
 | --- | --- | --- |
 | CMF Doom | [Game data installer](https://dugantada.github.io/CMF-Arcade/#doom) | [Revision 6](https://dugantada.github.io/CMF-Arcade/games/CMF%20Doom.wp2app?v=6) |
-| CMF GBC | [ROM uploader](https://dugantada.github.io/CMF-Arcade/#cmf-gbc) | [Version 19](https://dugantada.github.io/CMF-Arcade/games/CMF%20GBC.wp2app?v=19) |
+| CMF GBC | [ROM uploader](https://dugantada.github.io/CMF-Arcade/#cmf-gbc) | [Version 27](https://dugantada.github.io/CMF-Arcade/games/CMF%20GBC.wp2app?v=27) |
 
 ## Setup
 
@@ -17,6 +17,6 @@ Install CMF Doom and CMF GBC on a CMF Watch Pro 2 and transfer game data from yo
 ## Source and licenses
 
 - **CMF Doom** is distributed under the GNU General Public License, version 2. See the [full GPLv2 text](LICENSE), [corresponding source and build instructions for revision 6](source/cmf-doom-r6.zip), and [copyright and dependency notices](source/cmf-doom/NOTICE.txt). Game data has its own terms.
-- **CMF GBC** uses the MIT-licensed TotalGB core. See the [TotalGB license](TotalGB-LICENSE.txt), [Watch SDK license](SDK-LICENSE.txt), and [FMC source submission](https://github.com/fmctools/apps/pull/146).
+- **CMF GBC** uses the MIT-licensed TotalGB core. See the [TotalGB license](TotalGB-LICENSE.txt), [Watch SDK license](SDK-LICENSE.txt), and [v27 store source](https://github.com/DuGanTaDa/apps/tree/06a006bd5ee57e116c8f97bbb61d8c0f5aae3935/apps/cmf-gbc) and [FMC update](https://github.com/fmctools/apps/pull/169).
 
 The root GPLv2 license identifies the terms for CMF Doom. The separate notices document the terms for their respective components.
