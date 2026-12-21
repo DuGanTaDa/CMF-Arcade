@@ -1,4 +1,4 @@
-import {connect} from './channel.js?v=gbc-store1'
+import {connect} from './channel.js?v=discover1'
 import {cartridge,library,upload,remove,MAX} from './rom.js?v=arcade9'
 
 const el = id => document.getElementById('gbc-'+id)
@@ -83,7 +83,8 @@ async function run(task) {
     await task()
   } catch (err) {
     reset()
-    status(err.name==='NotFoundError'?'No watch selected.':err.message,true)
+    status(err.message,true)
+    if (err.name==='NotFoundError') el('status').scrollIntoView({block:'nearest'})
   } finally {
     busy=false
     el('progress').hidden=true

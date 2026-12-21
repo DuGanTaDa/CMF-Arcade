@@ -1,5 +1,5 @@
-import {connect} from './channel.js?v=doom-r5'
-import {setupPocket,leavePocket} from './pocket.js?v=gbc-store1'
+import {connect} from './channel.js?v=discover1'
+import {setupPocket,leavePocket} from './pocket.js?v=discover1'
 import {install,validate} from './transfer.js'
 const el=id=>document.getElementById(id)
 const main=el('primary'), secondary=el('secondary')
@@ -53,7 +53,7 @@ async function start() {
     show('ready','Install data','Disconnect','Keep the game setup screen open.')
   } catch(err) {
 
-    if(run===generation) home(err.name==='NotFoundError'?'No watch selected.':err.message)
+    if(run===generation) home(err.message)
   }
 }
 async function send() {

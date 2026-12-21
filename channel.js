@@ -124,11 +124,28 @@ export function receiver(request, nextEvent) {
   return {identify,send,ask,synchronize}
 }
 
+// The advertised name can be missing on Android. Match FMC's service and
+// manufacturer filters too. The user still selects the watch in the picker.
+async function chooseWatch() {
+  const filters = [{namePrefix:'CMF Watch'}, {services:[0xefe7]}]
+  const manufacturer = {manufacturerData:[{companyIdentifier:0x0ccb}]}
+  try {
+    return await navigator.bluetooth.requestDevice({
+      filters:[...filters, manufacturer], optionalServices:services
+    })
+  } catch (err) {
+    // Older implementations may reject manufacturerData as an empty filter.
+    if (err.name !== 'TypeError' && err.name !== 'NotSupportedError') throw err
+    return navigator.bluetooth.requestDevice({filters, optionalServices:services})
+  }
+}
+
 export async function connect(onLost,{fixedFour=false}={}) {
   if (!globalThis.isSecureContext || !navigator.bluetooth?.requestDevice)
     throw Error('Use Chrome or Edge with Web Bluetooth on HTTPS or localhost.')
-  const device = await navigator.bluetooth.requestDevice({
-    filters:[{namePrefix:'CMF Watch'}], optionalServices:services
+  const device = await chooseWatch().catch(err => {
+    if (err.name === 'NotFoundError') throw new DOMException('Watch missing? Keep Bluetooth on and close other watch tabs. On Android, open Settings → Apps → Nothing X → Force stop. Keep the watch paired, then try Connect watch again.', 'NotFoundError')
+    throw err
   })
   const controller = new AbortController()
   const options = {signal:controller.signal}
