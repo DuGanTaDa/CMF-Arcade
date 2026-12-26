@@ -14,7 +14,7 @@ def adapt(h,c,L):
     if(menuactive || gamestate==GS_DEMOSCREEN)return;
     int turn=gamekeydown[key_left]-gamekeydown[key_right];
     turnheld=turn?turnheld+1:0;
-    cmd->angleturn=turn*angleturn[turnheld<SLOWTURNTICS?2:0];
+    cmd->angleturn=turn*(turnheld<SLOWTURNTICS?2*angleturn[2]:angleturn[0]);
     cmd->forwardmove=forwardmove[0]*(gamekeydown[key_up]-gamekeydown[key_down]);
     cmd->sidemove=sidemove[0]*(gamekeydown[key_straferight]-gamekeydown[key_strafeleft]);
     if(gamekeydown[key_fire])cmd->buttons|=BT_ATTACK;
@@ -139,6 +139,11 @@ def adapt(h,c,L):
     if(io(7,0,0,prefs,2)==2 && prefs[0]<16 && prefs[1]<16){fxgain=prefs[0];scoregain=prefs[1];}
     gamestate=GS_DEMOSCREEN; gameaction=ga_nothing;''')
     instruments(L)
+    with Reader() as reader: rows=verify(reader.read(0,SIZE))
+    names=set('DSPISTOL PISGA0 PISGB0 PISGC0 PISGD0 PISFA0 PUFFA0 PUFFB0 PUFFC0 PUFFD0 DSPOSIT1 DSPOSIT2 DSPOSIT3 DSBGACT DSPOSACT'.split())
+    warm=''.join('W_CacheLumpNum(%d,PU_CACHE);'%i for i,(_,_,name) in enumerate(rows) if name.rstrip(bytes(1)).decode('ascii','ignore') in names)
+    assert warm
+    h=h.replace(' loading_map=0;',warm+' loading_map=0;')
     h=h.replace('static int extra,fxgain=12,scoregain=8;', '')
     h=h.replace('void S_ChangeMusic(int musicnum, int looping)\n{','void S_ChangeMusic(int musicnum, int looping)\n{\n    playScore(musicnum);')
     h=h.replace('void S_StopMusic(void)\n{','void S_StopMusic(void)\n{\n    playScore(0);')

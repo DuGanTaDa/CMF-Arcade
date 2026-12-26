@@ -156,6 +156,6 @@ def pack(L, ELF, ARCHIVE, llvm, run, app_version=4):
 def standalone(image, app_version):
     img, entry, rel, abi = image
     pkg=package.pack(bytes(img),name='CMF Doom',kind=0,version=app_version,entry=entry,relocs=rel,abi_minor=abi)
-    if len(pkg) > 128000 or package.parse(pkg).image != img:
-        raise ValueError("Watch package failed validation")
+    if len(pkg) >= package.APP_SIZE or package.parse(pkg).image != img:
+        raise ValueError(f"Watch package failed validation ({len(pkg)} bytes)")
     return pkg

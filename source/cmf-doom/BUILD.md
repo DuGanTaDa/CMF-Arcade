@@ -1,4 +1,4 @@
-# CMF Doom for CMF Watch Pro 2
+# CMF Doom for CMF Watch Pro 2 and Watch 3 Pro
 
 The watch app and its source use the same 41-file data format as revision 4.
 Read [the notices](NOTICE.txt) and [GPLv2](COPYING.txt). The source archive
@@ -15,9 +15,8 @@ rustup component add llvm-tools
 uv run --no-project --python 3.12 --with ziglang==0.13.0 --with pyelftools==0.33 python -B build_app.py --output "CMF Doom.wp2app"
 ~~~
 
-Tested with Windows x64 Rust 1.100.1. Revision 6 defaults to guarded input boost renewal. Use --revision 5 for a build without renewal or --revision 4 for the older
-download. For debugging, --debug-elf PATH saves an uncompressed local ELF.
-The build reads the local sibling github-pages pack when available, otherwise it fetches the 40 data banks from CMF Arcade. It
+Revision 11 includes Crown and Touch Only controls and guarded boost renewal. For debugging, --debug-elf PATH saves an uncompressed local ELF.
+The build reads the local CMF Arcade pack when available, otherwise it fetches the 40 data banks from CMF Arcade. It
 checks bank hashes and a pinned SHA-256 before reconstructing the IWAD
 in memory. It derives tables and instrument settings, compiles the C and
 Rust port, verifies the table tag and compresses the image for the launcher.
@@ -37,7 +36,7 @@ version. See https://github.com/fmctools/apps/pull/122 for integration status.
 
 ## Install
 
-On a Watch Pro 2 with a compatible App Loader, open https://fmc.tools/
+On a Watch Pro 2 or Watch 3 Pro with a compatible App Loader, open https://fmc.tools/
 in a Web Bluetooth browser. Connect the watch and use Developer, Local build,
 Pick a file to install the .wp2app. Open the app and scan the QR code or
 visit https://dugantada.github.io/CMF-Arcade/ and choose CMF Doom. Connect

@@ -7,7 +7,7 @@
 <title>CMF Arcade · Game installer</title>
 <link rel="stylesheet" href="./style.css?v=doom-r5">
 <link rel="icon" href="./logo.svg">
-<script type="module" src="./app.js?v=discover1"></script>
+<script type="module" src="./app.js?v=doom11"></script>
 </head>
 <body>
 <header><nav><div class="brand"><img src="./logo.svg" alt="" width="38" height="38">CMF Arcade</div>
@@ -32,15 +32,20 @@
 <div id="notice" role="status"></div>
 </div></section>
 <section class="manual" aria-labelledby="manual-title">
-<div><h3 id="manual-title">CMF Doom · Revision 6</h3>
-<p>Revision 6 keeps the performance boost active during crown-only play on compatible firmware. Update the app in the same slot to keep your game data.</p>
-<p class="doom-source"><a href="./source/cmf-doom-r6.zip" download>Source code (ZIP)</a><a href="./source/cmf-doom/COPYING.txt">GPLv2</a><a href="./source/cmf-doom/NOTICE.txt">Notices</a></p></div>
-<div class="manual-actions"><a class="download" href="./games/CMF%20Doom.wp2app?v=6" download="CMF Doom.wp2app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download CMF Doom</a>
+<div><h3 id="manual-title">CMF Doom · Revision 11</h3>
+<p>Use the same app and game data on Watch Pro 2 and Watch 3 Pro. WP3 support is experimental and requires an FMC loader with app memory, file access and direct display. Update in the same slot to keep your data.</p>
+<p class="doom-source"><a href="./source/cmf-doom-r11.zip" download>Source code (ZIP)</a><a href="./source/cmf-doom/COPYING.txt">GPLv2</a><a href="./source/cmf-doom/NOTICE.txt">Notices</a></p></div>
+<div class="manual-actions"><a class="download" href="./games/CMF%20Doom.wp2app?v=11" download="CMF Doom.wp2app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download CMF Doom</a>
 <button id="how" aria-haspopup="dialog">How to install</button></div>
 </section>
 <section class="controls" aria-labelledby="controls-title">
 <div class="instructions">
 <h3 id="controls-title">DOOM controls</h3>
+<p>Choose a control mode when you open the game.</p>
+<h4>Touch Only</h4>
+<p>Use the left edge to move forward or back, the right edge to strafe, and the bottom arrows to turn. Tap the center to fire. Tap the top left to use a door or switch and the top right to change weapons.</p>
+<p>Swipe up from the bottom for the map. Swipe down from the top for help, then tap Doom Menu. Use the left arrows to navigate, tap the center to select and tap the top to go back.</p>
+<h4>Crown Controls (diagram)</h4>
 <p>Tap the title screen to start. Turn the crown to scroll through menus, tap the center to select, or tap the top edge to go back.</p>
 <dl>
 <div><dt>Move</dt><dd>Hold the top or bottom edge to move forward or back. Hold the left or right edge to strafe.</dd></div>
@@ -49,7 +54,7 @@
 <div><dt>Actions</dt><dd>Tap an inner corner to open the menu, switch weapons, toggle the map or use a door or switch.</dd></div>
 </dl>
 </div>
-<div class="dial" role="img" aria-label="Touch zones during play. Top forward, bottom backward, sides strafe, center fire. Upper left menu, upper right next weapon, lower left map, lower right use.">
+<div class="dial" role="img" aria-label="Crown mode touch zones. Top forward, bottom backward, sides strafe, center fire. Upper left menu, upper right next weapon, lower left map, lower right use.">
 <span>Forward</span><span>Left</span><span>Right</span><span>Back</span>
 <b>Menu</b><b>Next<br>weapon</b><b>Map</b><b>Use</b><strong>Fire</strong>
 </div>
@@ -111,9 +116,9 @@
 <h3 id="guide-title">Set up CMF Doom</h3>
 <p>Already installed CMF Doom? Skip to <b>Install game data</b>.</p>
 <h4>Install the watch app manually</h4>
-<p>You need a CMF Watch Pro 2 with FMC-compatible firmware and the App Loader. If your watch still uses stock firmware, start with the <a href="https://fmc.tools/apps" target="_blank" rel="noopener noreferrer">FMC Apps setup guide</a>.</p>
-<a class="download" href="./games/CMF%20Doom.wp2app?v=6" download="CMF Doom.wp2app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download CMF Doom</a>
-<p class="doom-source"><a href="./source/cmf-doom-r6.zip" download>Source code (ZIP)</a><a href="./source/cmf-doom/COPYING.txt">GPLv2</a><a href="./source/cmf-doom/NOTICE.txt">Notices</a></p>
+<p>Use FMC-compatible firmware and the App Loader for your Watch Pro 2 or Watch 3 Pro. WP3 needs the loader update with direct display, app memory and file access. Speaker output also requires audio support. If your watch still uses stock firmware, start with the <a href="https://fmc.tools/apps" target="_blank" rel="noopener noreferrer">FMC Apps setup guide</a>.</p>
+<a class="download" href="./games/CMF%20Doom.wp2app?v=11" download="CMF Doom.wp2app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download CMF Doom</a>
+<p class="doom-source"><a href="./source/cmf-doom-r11.zip" download>Source code (ZIP)</a><a href="./source/cmf-doom/COPYING.txt">GPLv2</a><a href="./source/cmf-doom/NOTICE.txt">Notices</a></p>
 <ol><li>Save <b>CMF Doom.wp2app</b> on the device you’ll use to connect to your watch.</li>
 <li>Close Nothing X. Open <a href="https://fmc.tools/" target="_blank" rel="noopener noreferrer">FMC</a> in Chrome or Edge with Web Bluetooth and connect your watch.</li>
 <li>Open the connected watch panel and select <b>Developer</b>. Under <b>Local build</b>, choose <b>Pick a file</b> and select the downloaded file.</li>

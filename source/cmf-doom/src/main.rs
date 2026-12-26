@@ -32,14 +32,8 @@ extern "C" fn exit(code: i32) {
 extern "C" fn log(_: *const u8) {}
 // Synchronous UI reads into the owned arena. The record lives inside the app image.
 static mut READ: [u32; 4] = [0; 4];
-#[no_mangle]
-pub static mut TIMINGS: [u32; 11] = [0; 11];
-fn count(i: usize, v: u32) {
-    unsafe {
-        let t = addr_of_mut!(TIMINGS).cast::<u32>().add(i);
-        t.write_volatile(t.read_volatile().wrapping_add(v));
-    }
-}
+#[inline(always)]
+fn count(_: usize, _: u32) {}
 const FILES: [&str; 8] = [
     "doom.dwp", "config", "save0", "save1", "save2", "save3", "save4", "save5",
 ];
@@ -120,6 +114,86 @@ fn draw(frame: &mut [u16]) {
     assert_eq!(frame.len(), 466 * 466);
     unsafe { panel(frame.as_mut_ptr(), pixels(), palette()) }
 }
+const TOUCH_MOVE: u8 = 12;
+static CONTROL_FONT: [[u8; 8]; 26] = [[0x0C, 0x1E, 0x33, 0x33, 0x3F, 0x33, 0x33, 0x00],[0x3F, 0x66, 0x66, 0x3E, 0x66, 0x66, 0x3F, 0x00],[0x3C, 0x66, 0x03, 0x03, 0x03, 0x66, 0x3C, 0x00],[0x1F, 0x36, 0x66, 0x66, 0x66, 0x36, 0x1F, 0x00],[0x7F, 0x46, 0x16, 0x1E, 0x16, 0x46, 0x7F, 0x00],[0x7F, 0x46, 0x16, 0x1E, 0x16, 0x06, 0x0F, 0x00],[0x3C, 0x66, 0x03, 0x03, 0x73, 0x66, 0x7C, 0x00],[0x33, 0x33, 0x33, 0x3F, 0x33, 0x33, 0x33, 0x00],[0x1E, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x1E, 0x00],[0x78, 0x30, 0x30, 0x30, 0x33, 0x33, 0x1E, 0x00],[0x67, 0x66, 0x36, 0x1E, 0x36, 0x66, 0x67, 0x00],[0x0F, 0x06, 0x06, 0x06, 0x46, 0x66, 0x7F, 0x00],[0x63, 0x77, 0x7F, 0x7F, 0x6B, 0x63, 0x63, 0x00],[0x63, 0x67, 0x6F, 0x7B, 0x73, 0x63, 0x63, 0x00],[0x1C, 0x36, 0x63, 0x63, 0x63, 0x36, 0x1C, 0x00],[0x3F, 0x66, 0x66, 0x3E, 0x06, 0x06, 0x0F, 0x00],[0x1E, 0x33, 0x33, 0x33, 0x3B, 0x1E, 0x38, 0x00],[0x3F, 0x66, 0x66, 0x3E, 0x36, 0x66, 0x67, 0x00],[0x1E, 0x33, 0x07, 0x0E, 0x38, 0x33, 0x1E, 0x00],[0x3F, 0x2D, 0x0C, 0x0C, 0x0C, 0x0C, 0x1E, 0x00],[0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x3F, 0x00],[0x33, 0x33, 0x33, 0x33, 0x33, 0x1E, 0x0C, 0x00],[0x63, 0x63, 0x63, 0x6B, 0x7F, 0x77, 0x63, 0x00],[0x63, 0x63, 0x36, 0x1C, 0x1C, 0x36, 0x63, 0x00],[0x33, 0x33, 0x33, 0x1E, 0x0C, 0x0C, 0x1E, 0x00],[0x7F, 0x63, 0x31, 0x18, 0x4C, 0x66, 0x7F, 0x00]];
+fn touch_button(x: i16, y: i16, menu: bool) -> i32 {
+    match (x, y) {
+        (_, 0..=97) if menu => 27,
+        (_, 0..=97) => if x < 233 {32} else {unsafe {query(13)}},
+        (_, 368..=465) if menu => 13,
+        (_, 368..=465) => if x < 233 {172} else {174},
+        (0..=89, _) => if y < 233 {173} else {175},
+        (376..=465, _) if menu => if y < 233 {172} else {174},
+        (376..=465, _) => if y < 233 {44} else {46},
+        _ => if menu {13} else {157},
+    }
+}
+
+fn controls_text(frame: &mut [u16], center: usize, y: usize, line: &[u8], color: u16) {
+    let x = center - line.len() * 8;
+    for (column, &letter) in line.iter().enumerate() {
+        if letter == b' ' {continue;}
+        for (row, &bits) in CONTROL_FONT[(letter-b'A') as usize].iter().enumerate() {
+            for bit in 0..8 {
+                if bits & (1<<bit) != 0 {
+                    let at = (y+row*2)*466+x+column*16+bit*2;
+                    frame[at..at+2].fill(color);
+                    frame[at+466..at+468].fill(color);
+                }
+            }
+        }
+    }
+}
+
+fn draw_controls(frame: &mut [u16]) {
+    frame.fill(0x0841);
+    controls_text(frame, 233, 77, b"TOUCH CONTROLS", 0xfd20);
+    for (i, line) in [
+        &b"LEFT EDGE MOVE"[..], b"RIGHT EDGE STRAFE", b"BOTTOM EDGE TURN",
+        b"CENTER FIRE", b"TOP USE OR WEAPON", b"SWIPE UP FOR MAP", b"TAP CENTER TO RETURN",
+    ].iter().enumerate() {
+        controls_text(frame, 233, 112+i*30, line, 0xffff);
+    }
+    controls_text(frame, 233, 344, b"DOOM MENU", 0xfd20);
+}
+
+// Eight-pixel masks scaled to 40 px. Keep the artwork in the black margins.
+const UP: [u8; 8] = [0x18,0x3c,0x7e,0xff,0x18,0x18,0x18,0x18];
+const LEFT: [u8; 8] = [0x10,0x30,0x70,0xff,0xff,0x70,0x30,0x10];
+const TURN: [u8; 8] = [0x20,0x60,0xff,0x63,0x23,0x03,0x03,0x03];
+const HAND: [u8; 8] = [0x10,0x54,0x55,0x55,0x7f,0xbf,0x7e,0x3c];
+const WEAPON: [u8; 8] = [0x00,0x40,0xff,0xff,0x74,0x78,0x60,0xc0];
+const CHECK: [u8; 8] = [0,1,3,6,0x8c,0xd8,0x70,0x20];
+
+fn draw_touch_buttons(mut frame: Option<&mut [u16]>, menu: bool) {
+    let buttons = [
+        (32, 178, UP), (32, 288, UP),
+        (434, 178, LEFT), (434, 288, LEFT),
+        (151, 406, TURN), (315, 406, TURN),
+        (151, 60, HAND), (315, 60, WEAPON),
+        (233, 53, TURN), (233, 411, CHECK),
+    ];
+    for (index, &(cx, cy, rows)) in buttons.iter().enumerate() {
+        if index >= 4 && (index >= 8) != menu {continue;}
+        for (row, &mask) in rows.iter().enumerate() {
+            let y = cy - 20 + 5 * if index == 1 {7-row} else {row};
+            let bits = if index == 3 || index == 5 {mask.reverse_bits()} else {mask};
+            for col in 0..8 {
+                if bits & (0x80 >> col) == 0 {continue;}
+                let x = cx - 20 + col * 5;
+                if let Some(buf) = frame.as_deref_mut() {
+                    for dy in 0..5 {
+                        let start = (y + dy) * 466 + x;
+                        buf[start..start+5].fill(0xfd20);
+                    }
+                } else {
+                    api().rect(x as i16, y as i16, 5, 5, 0xfd20);
+                }
+            }
+        }
+    }
+}
+
 fn press(k: i32, down: bool) {
     if k != 0 {
         unsafe { key(k, down as i32) }
@@ -221,10 +295,41 @@ pub extern "C" fn refill() {
         MIXING = false;
     }
 }
+fn choose_controls(a: &Api) -> Option<bool> {
+    loop {
+        a.rect(0, 0, 466, 466, 0x0841);
+        centered(a, 80, "CMF Doom", 0xfd20);
+        a.rect(73, 147, 320, 70, 0x2104);
+        a.rect(73, 246, 320, 70, 0x2104);
+        centered(a, 175, "Crown Controls", 0xffff);
+        centered(a, 274, "Touch Only", 0xffff);
+        a.show();
+        loop {
+            let Some(event) = a.event(100) else {continue};
+            match event.kind {
+                BUTTON => return None,
+                RESUME => break,
+                TOUCH_UP if (73..393).contains(&event.x) => {
+                    if (147..217).contains(&event.y) {return Some(false);}
+                    if (246..316).contains(&event.y) {
+                        a.rect(0, 0, 466, 466, 0);
+                        draw_touch_buttons(None, false);
+                        centered(a, 224, "Loading DOOM", 0xffff);
+                        a.show();
+                        return Some(true);
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+}
+
 fn run(a: &'static Api) -> i32 {
     if a.width != 466 || a.height != 466 {
         return -19;
     }
+    let Some(touch_only) = choose_controls(a) else {return 0};
     let Ok(mem) = Memory::open(a) else { return -19 };
     let Ok(mut display) = a.display() else {
         return -19;
@@ -250,12 +355,16 @@ fn run(a: &'static Api) -> i32 {
     // Key-up cannot cancel a touch before DOOM has sampled it.
     let (mut key_pending, mut release_pending) = (false, false);
     let mut paused = false;
+    let mut help = false;
+    let mut help_dirty = false;
+    let mut edge_touch = None;
+    let mut edge_key = 0;
     let mut due = a.now();
     #[cfg(cmf_dvfs)]
     let mut boost_at = due;
     let mut frac = 0;
     loop {
-        let wait = if paused {
+        let wait = if paused || help {
             100
         } else if (due.wrapping_sub(a.now()) as i32) > 5 {
             1
@@ -263,8 +372,22 @@ fn run(a: &'static Api) -> i32 {
             0
         };
         if let Some(e) = a.event(wait) {
+            if help && !paused {
+                if e.kind == TOUCH_UP || e.kind == BUTTON {
+                    help = false;
+                    due = a.now();
+                    if e.kind == TOUCH_UP && e.y >= 325 {
+                        held = 27;
+                        press(held, true);
+                        release_pending = true;
+                    }
+                }
+                continue;
+            }
             match e.kind {
                 BUTTON if e.x == 1 => {
+                    edge_touch = None;
+                    edge_key = 0;
                     count(10, 1);
                     // A right drag may consume the release on some screens.
                     press(held, false);
@@ -274,6 +397,9 @@ fn run(a: &'static Api) -> i32 {
                 }
                 BUTTON => break,
                 PAUSE => {
+                    edge_touch = None;
+                    edge_key = 0;
+                    help_dirty = help;
                     press(held, false);
                     press(turn, false);
                     held = 0;
@@ -287,6 +413,7 @@ fn run(a: &'static Api) -> i32 {
                     }
                 }
                 RESUME => {
+                    help_dirty = help;
                     paused = false;
                     due = a.now();
                     #[cfg(cmf_dvfs)]
@@ -294,7 +421,24 @@ fn run(a: &'static Api) -> i32 {
                 }
                 TOUCH_DOWN if !paused && (held == 0 || release_pending) => {
                     press(held, false);
-                    held = button(e.x, e.y, unsafe { query(3) != 0 });
+                    let menu = unsafe { query(3) != 0 };
+                    let live = touch_only && !menu && unsafe { query(6) == 1 };
+                    held = if touch_only && (live || menu) {
+                        touch_button(e.x, e.y, menu)
+                    } else {
+                        button(e.x, e.y, menu)
+                    };
+                    edge_touch = None;
+                    if live && (e.y < 98 || e.y >= 368) {
+                        edge_touch = Some((e.x, e.y));
+                        // Keep a neutral swipe origin between TURN L and TURN R.
+                        if e.y < 98 || (201..265).contains(&e.x) {
+                            edge_key = held;
+                            held = 0;
+                        } else {
+                            edge_key = 0;
+                        }
+                    }
                     if held == 97 && unsafe { query(11) != 0 } {
                         press(97, true);
                         press(97, false);
@@ -304,7 +448,36 @@ fn run(a: &'static Api) -> i32 {
                     key_pending = true;
                     release_pending = false;
                 }
+                TOUCH_MOVE if edge_touch.is_some() => {
+                    if let Some((_, y)) = edge_touch {
+                        if y.abs_diff(e.y) > 30 {
+                            edge_key = 0;
+                            press(held, false);
+                            held = 0;
+                            key_pending = false;
+                        }
+                    }
+                }
                 TOUCH_UP => {
+                    if let Some((x, y)) = edge_touch.take() {
+                        let vertical = y.abs_diff(e.y) > x.abs_diff(e.x);
+                        if vertical && y < 98 && e.y >= 320 {
+                            press(held, false);
+                            held = 0;
+                            help = true;
+                            help_dirty = true;
+                        } else if vertical && y >= 368 && e.y <= 145 {
+                            press(held, false);
+                            held = 9;
+                            press(held, true);
+                            key_pending = true;
+                        } else if held == 0 && x.abs_diff(e.x) <= 45 && y.abs_diff(e.y) <= 45 {
+                            held = edge_key;
+                            press(held, true);
+                            key_pending = true;
+                        }
+                        edge_key = 0;
+                    }
                     if key_pending {
                         release_pending = true;
                     } else {
@@ -312,7 +485,7 @@ fn run(a: &'static Api) -> i32 {
                         held = 0;
                     }
                 }
-                CROWN if !paused => {
+                CROWN if !paused && !touch_only => {
                     press(turn, false);
                     turn = if unsafe { query(3) != 0 } {
                         if e.delta > 0 {
@@ -335,6 +508,15 @@ fn run(a: &'static Api) -> i32 {
             continue;
         }
         refill();
+        if help {
+            if help_dirty {
+                if let Ok(Some(mut frame)) = display.try_acquire() {
+                    draw_controls(frame.pixels());
+                    help_dirty = frame.present().is_err();
+                }
+            }
+            continue;
+        }
         let now = a.now();
         // Only live levels. The loader pause path already skips this loop.
         #[cfg(cmf_dvfs)]
@@ -373,6 +555,9 @@ fn run(a: &'static Api) -> i32 {
         if let Ok(Some(mut f)) = display.try_acquire() {
             let mark = a.now();
             draw(f.pixels());
+            if touch_only {
+                draw_touch_buttons(Some(f.pixels()), unsafe {query(3) != 0});
+            }
             count(6, 1);
             count(7, a.now().wrapping_sub(mark));
             let _ = f.present();

@@ -227,7 +227,7 @@ def link():
     (L/'game.ld').write_text(icon_script(ld))
     (L/'Cargo.toml').write_text(Path('Cargo.toml').read_text().replace('cmf-doom','doom-lite').replace('vendor/sdk',str(SDK).replace('\\','/')))
     rs=Path('src/main.rs').read_text().replace('FILE_CHUNK, ','')
-    rs=rs[:rs.index('// Synchronous')]+rs[rs.index('#[no_mangle]'):]
+    rs=rs[:rs.index('// Synchronous')]+rs[rs.index('#[inline(always)]'):]
     rs=rs[:rs.index('const FILES')]+Path('src/lite_io.rs').read_text()+rs[rs.index('fn draw'):]
     last=ARCHIVE.stat().st_size-39*131072
     assert 0<last<=131072
@@ -241,7 +241,7 @@ def link():
         let Ok(mut space)=mem.take(BANK..=BANK) else {return -12};
         return setup(a,space.as_mut_slice(),&tag)
     }
-    screen(a,"Loading Hangar",0);
+    if !touch_only {screen(a,"Loading Hangar",0);}
     let Ok(mut display)''')
     rs=rs.replace('3014656..=','2380000..=').replace('let ram = arena.as_mut_slice();','let Some(ram)=tables(a,arena.as_mut_slice()) else {return -5};')
     # If the standard loader cannot provide our minimum, report available KiB
@@ -252,7 +252,7 @@ def link():
         return -12;
     };""")
     rs=rs[:rs.index('    if unsafe { query(10)')]+rs[rs.index('    if menu {'):]
-    rs=rs[:rs.index('                    if held == 97')]+rs[rs.index('                    press(held, true);'):]
+    rs=rs[:rs.index('                    if held == 97')]+rs[rs.index('                    press(held, true);',rs.index('                    if held == 97')):]
     rs=rs.replace('if unsafe { query(6) == 0 } {','if unsafe { query(6)==2 } {return 157;}\n    if unsafe { query(6) == 0 } {')
     import score_build
     rs=score_build.adapter(rs)

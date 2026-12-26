@@ -1,4 +1,4 @@
-import {connect} from './channel.js?v=discover1'
+import {connect} from './channel.js?v=doom11'
 import {setupPocket,leavePocket} from './pocket.js?v=discover1'
 import {install,validate} from './transfer.js'
 const el=id=>document.getElementById(id)

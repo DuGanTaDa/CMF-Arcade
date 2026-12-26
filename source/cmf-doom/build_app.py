@@ -16,7 +16,7 @@ BASE = 'https://dugantada.github.io/CMF-Arcade/packs/doom/'
 
 
 def fetch(name, limit):
-    local_pack = ROOT.parent.parent/'github-pages/packs/doom'
+    local_pack = ROOT.parent.parent/'packs/doom'
     if local_pack.is_dir():
         return (local_pack/name).read_bytes()
     with urlopen(BASE + name, timeout=45) as response:
@@ -53,7 +53,7 @@ def download(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sdk', type=Path, default=ROOT/'vendor/sdk')
-    parser.add_argument('--revision', type=int, choices=(4,5,6), default=6)
+    parser.add_argument('--revision', type=int, choices=(11,), default=11)
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument('--output', type=Path)
     target.add_argument('--assembly', type=Path, help='Emit a relocatable image for FMC Cargo')

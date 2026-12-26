@@ -70,19 +70,27 @@ async function timed(promise, ms=7000) {
 }
 
 export function receiver(request, nextEvent) {
-  let slot, pocket=false
+  let slot, pocket=false, slots=16
   async function running() {
     const state = await request(PING,Uint8Array.of(0))
-    if (state.length!==3 || state[0] || state[1]>=16 || !(state[2]&1) || (state[2]&2))
+    if (state.length!==3 || state[0] || state[1]>=slots || !(state[2]&1) || (state[2]&2))
       throw Error(pocket ? 'Open the CMF GBC library on your watch, then reconnect.' :
         'Open the CMF Doom setup screen on your watch, then reconnect.')
     return state[1]
   }
   async function identify(pack) {
+    slot = undefined
     pocket = pack.app==='CMF GBC'
     const stub = await request(INFO,Uint8Array.of(254))
-    if (![6,7].includes(stub.length) || stub[0] || (stub.length===7 && stub[6]!==1))
-      throw Error('A CMF Watch Pro 2 with a compatible FMC loader is required.')
+    // FMC INFO 254. Legacy six-byte replies are WP2 only.
+    const model = stub.length===6 ? 1 : stub[6]
+    if (![6,7].includes(stub.length) || stub[0] ||
+        !(model===1 || (model===2 && pack.app==='doom-arcade')))
+      throw Error(pocket ? 'CMF GBC requires a Watch Pro 2.' :
+        'Use a Watch Pro 2 or Watch 3 Pro with a compatible FMC loader.')
+    const revision = view(stub).getUint32(1,true)
+    // SDK install.slots expanded each model at a different stub revision.
+    slots = pocket ? 16 : revision >= (model===2 ? 26 : 29) ? 24 : revision>=8 ? 16 : 8
     const active = await running()
     const data = await request(INFO,Uint8Array.of(active))
     // The DWP4 handshake verifies the exact pack tag before any transfer.
@@ -94,6 +102,8 @@ export function receiver(request, nextEvent) {
         !matches || view(h).getUint32(32,true)<pack.version)
       throw Error(pocket ? 'Open the CMF GBC library on your watch.' :
         'The running app does not match this pack. Open CMF Doom on your watch.')
+    if (model===2 && view(h).getUint32(32,true)<11)
+      throw Error('Install CMF Doom revision 11 or later on your Watch 3 Pro.')
     slot = active
     return slot
   }
@@ -171,7 +181,7 @@ export async function connect(onLost,{fixedFour=false}={}) {
         for(const [k,id] of Object.entries(chars)) if(ch.uuid===id) found[k]=ch
       }
     }
-    if (Object.keys(found).length!==5) throw Error('Required Watch Pro 2 services are missing.')
+    if (Object.keys(found).length!==5) throw Error('Required CMF watch services are missing.')
     let queue = Promise.resolve()
     const receive = parser((op,body)=>{
       queue = queue.then(async()=>{
