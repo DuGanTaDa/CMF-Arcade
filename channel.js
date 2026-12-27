@@ -85,9 +85,8 @@ export function receiver(request, nextEvent) {
     // FMC INFO 254. Legacy six-byte replies are WP2 only.
     const model = stub.length===6 ? 1 : stub[6]
     if (![6,7].includes(stub.length) || stub[0] ||
-        !(model===1 || (model===2 && pack.app==='doom-arcade')))
-      throw Error(pocket ? 'CMF GBC requires a Watch Pro 2.' :
-        'Use a Watch Pro 2 or Watch 3 Pro with a compatible FMC loader.')
+        !(model===1 || (model===2 && (pocket || pack.app==='doom-arcade'))))
+      throw Error('Use a Watch Pro 2 or Watch 3 Pro with a compatible FMC loader.')
     const revision = view(stub).getUint32(1,true)
     // SDK install.slots expanded each model at a different stub revision.
     slots = revision >= (model===2 ? 26 : 29) ? 24 : revision>=8 ? 16 : 8
@@ -102,7 +101,11 @@ export function receiver(request, nextEvent) {
         !matches || view(h).getUint32(32,true)<pack.version)
       throw Error(pocket ? 'Open the CMF GBC library on your watch.' :
         'The running app does not match this pack. Open CMF Doom on your watch.')
-    if (model===2 && view(h).getUint32(32,true)<11)
+    // The first dual-model GBC build is 1.2.0, encoded by the store as major:minor:patch.
+    const universalGbc = (1 << 20) | (2 << 10)
+    if (model===2 && pocket && (name!=='cmf-gbc' || view(h).getUint32(32,true)<universalGbc))
+      throw Error('Install CMF GBC 1.2.0 or later on your Watch 3 Pro, then open its library.')
+    if (model===2 && !pocket && view(h).getUint32(32,true)<11)
       throw Error('Install CMF Doom revision 11 or later on your Watch 3 Pro.')
     slot = active
     return slot

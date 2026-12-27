@@ -1,5 +1,5 @@
-import {connect} from './channel.js?v=gbc32'
-import {cartridge,library,upload,remove,MAX} from './rom.js?v=arcade9'
+import {connect} from './channel.js?v=gbc33'
+import {cartridge,library,upload,remove,MAX} from './rom.js?v=gbc33'
 
 const el = id => document.getElementById('gbc-'+id)
 const size = n => n>=2**20 ? n/2**20+' MiB' : n/1024+' KiB'

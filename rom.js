@@ -1,4 +1,4 @@
-import {crc} from './channel.js?v=arcade9'
+import {crc} from './channel.js?v=gbc33'
 
 const encode = value => new TextEncoder().encode(value)
 const decode = bytes => new TextDecoder().decode(bytes).replace(/\0/g,'').trim()

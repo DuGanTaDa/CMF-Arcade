@@ -7,7 +7,7 @@
 <title>CMF Arcade · Game installer</title>
 <link rel="stylesheet" href="./style.css?v=doom-r5">
 <link rel="icon" href="./logo.svg">
-<script type="module" src="./app.js?v=gbc32"></script>
+<script type="module" src="./app.js?v=gbc33"></script>
 </head>
 <body>
 <header><nav><div class="brand"><img src="./logo.svg" alt="" width="38" height="38">CMF Arcade</div>
@@ -88,9 +88,9 @@
   <p id="gbc-status" role="status"></p>
 </div>
 <section class="manual">
-  <div><h3>CMF GBC · Version 27</h3>
-  <p>Open Menu → Settings to adjust volume, choose a graphics mode or show performance metrics. Both modes fill the game area. Large ROMs may take longer to open the first time while the watch prepares a cache using spare storage.</p></div>
-  <div class="manual-actions"><a class="download" href="./games/CMF%20GBC.wp2app?v=27" download="CMF GBC.wp2app">Download CMF GBC</a>
+  <div><h3>CMF GBC · Version 1.2.0</h3>
+  <p>Supports Watch Pro 2 and Watch 3 Pro (experimental). Open Menu → Settings to adjust volume, choose a graphics mode or show performance metrics. Both modes fill the game area. Large ROMs may take longer to open the first time while the watch prepares a cache using spare storage.</p></div>
+  <div class="manual-actions"><a class="download" href="./games/cmf-gbc-1.2.0.wp2app" download="CMF GBC.wp2app">Download CMF GBC</a>
   <button id="gbc-how" aria-haspopup="dialog">How to install</button></div>
 </section>
 <section class="controls">
@@ -133,8 +133,8 @@
 <dialog id="gbc-help" aria-labelledby="gbc-help-title">
 <form method="dialog"><button aria-label="Close">×</button></form>
 <h3 id="gbc-help-title">Set up CMF GBC</h3>
-<p>Use a CMF Watch Pro 2 with an FMC-compatible loader. See the <a href="https://fmc.tools/apps" target="_blank" rel="noopener noreferrer">FMC Apps setup guide</a> for firmware requirements.</p>
-<a class="download" href="./games/CMF%20GBC.wp2app?v=27" download="CMF GBC.wp2app">Download CMF GBC</a>
+<p>Use a Watch Pro 2 or Watch 3 Pro with an FMC-compatible loader. Watch 3 Pro requires CMF GBC 1.2.0 or later and a loader with direct display, app memory and file access. If you use v27 on Watch Pro 2, you can keep it and your saved games. See the <a href="https://fmc.tools/apps" target="_blank" rel="noopener noreferrer">FMC Apps setup guide</a> for firmware requirements.</p>
+<a class="download" href="./games/cmf-gbc-1.2.0.wp2app" download="CMF GBC.wp2app">Download CMF GBC</a>
 <ol>
 <li>Close Nothing X and connect to <a href="https://fmc.tools/" target="_blank" rel="noopener noreferrer">FMC</a> in Chrome or Edge.</li>
 <li>Choose Developer → Local build → Pick a file. Select CMF GBC.wp2app and install it. Close the FMC tab.</li>

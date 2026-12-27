@@ -1,11 +1,11 @@
 # CMF Arcade
 
-Transfer game data over Bluetooth from your browser. CMF Doom supports Watch Pro 2 and experimental Watch 3 Pro play. CMF GBC remains Watch Pro 2 only.
+Transfer game data over Bluetooth from your browser. CMF Doom and CMF GBC support Watch Pro 2 and experimental Watch 3 Pro play.
 
 | App | CMF Arcade | Watch app download |
 | --- | --- | --- |
 | CMF Doom | [Game data installer](https://dugantada.github.io/CMF-Arcade/#doom) | [Revision 11](https://dugantada.github.io/CMF-Arcade/games/CMF%20Doom.wp2app?v=11) |
-| CMF GBC | [ROM uploader](https://dugantada.github.io/CMF-Arcade/#cmf-gbc) | [Version 27](https://dugantada.github.io/CMF-Arcade/games/CMF%20GBC.wp2app?v=27) |
+| CMF GBC | [ROM uploader](https://dugantada.github.io/CMF-Arcade/#cmf-gbc) | [Version 1.2.0](https://dugantada.github.io/CMF-Arcade/games/cmf-gbc-1.2.0.wp2app) |
 
 ## Setup
 
@@ -13,6 +13,10 @@ Transfer game data over Bluetooth from your browser. CMF Doom supports Watch Pro
 2. Close Nothing X. Connect to [FMC](https://fmc.tools/) in Chrome or Edge with Web Bluetooth. Choose **Developer → Local build → Pick a file** and install the downloaded watch app.
 3. Close the FMC tab. Open the app on your watch, then use **Connect watch** on its CMF Arcade page. Leave the Doom QR screen or the GBC library open during the transfer.
 4. For Doom, choose **Install data**. For GBC, pick a .gb or .gbc ROM you have permission to use and choose a slot. The GBC uploader supports files up to 8 MiB, subject to free space on the watch.
+
+## CMF GBC 1.2.0
+
+Watch 3 Pro requires the universal build and a loader with direct display, app memory and file access. WP3 testing used the emulator. Watch Pro 2 users can keep [v27](games/CMF%20GBC.wp2app) and its library. The universal build uses a different app ID from the standalone v27 download, so install it in a separate slot to preserve existing saves.
 
 ## CMF Doom revision 11
 
