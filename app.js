@@ -1,4 +1,4 @@
-import {connect} from './channel.js?v=gbc33'
+import {connect} from './channel.js?v=doom-sync1'
 import {setupPocket,leavePocket} from './pocket.js?v=gbc33'
 import {install,validate} from './transfer.js'
 const el=id=>document.getElementById(id)
@@ -35,7 +35,7 @@ async function start() {
   const run=++generation
   show('busy','Connecting…','')
   try {
-    const link=await connect(()=>{if(run===generation || state==='sending'){home('Connection lost. Reconnect to resume.')}},{fixedFour:true})
+    const link=await connect(()=>{if(run===generation || state==='sending'){home('Connection lost. Reconnect to resume.')}},{fixedFour:true,connectionTimeout:30000})
     if(run!==generation) return link.close()
     const path=game.pack
     session={link,load:async(f,signal)=>new Uint8Array(await (await get(path+f.sha256+'.bin',signal)).arrayBuffer())}
@@ -44,6 +44,7 @@ async function start() {
     session.pack=pack
     const total=validate(pack)
     if(pack.app!==game.app || pack.version!==game.version) throw Error('Incompatible pack version.')
+    show('busy','Checking watch…','','Keep CMF Doom setup open on your watch.')
     await link.identify(pack)
     if(run!==generation)return
     el('device').className='active'
@@ -53,7 +54,9 @@ async function start() {
     show('ready','Install data','Disconnect','Keep the game setup screen open.')
   } catch(err) {
 
-    if(run===generation) home(err.message)
+    if(run===generation) home(err.name==='TimeoutError'
+      ? 'Bluetooth timed out. Keep CMF Doom setup open, close other watch connections and try again.'
+      : err.message)
   }
 }
 async function send() {

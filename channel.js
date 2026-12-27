@@ -123,23 +123,35 @@ export function receiver(request, nextEvent) {
   async function ask(msg) {
     await send(msg)
     const listing = pocket && td.decode(msg)==='LIST'
+    const packCheck = !pocket && td.decode(msg)==='DWP4?'
+    const fileCheck = !pocket && msg.length===3 && msg[0]===0xda && msg[1]===0
     const start = Date.now()
     const end = start + (pocket && !listing ? (msg[0]===68 ? 90000 : 8000) : 30000)
     let retried = false
     while(Date.now()<end) {
       const evt = await nextEvent()
       if (evt && evt.length>2 && evt[1]===slot) {
-        const tag = pocket ? td.decode(evt.slice(2,6)) : ''
-        // A delayed library reply can arrive after the retry has succeeded.
-        const staleList = !listing && (tag==='LIB8' || tag==='LIB6')
-        if (!tag.startsWith('GBC') && !staleList) return evt.slice(2)
+        const reply = evt.slice(2)
+        // A delayed reply from a retried check can arrive during the next operation.
+        if (pocket) {
+          const tag = td.decode(reply.slice(0,4))
+          const staleList = !listing && (tag==='LIB8' || tag==='LIB6')
+          if (!tag.startsWith('GBC') && !staleList) return reply
+        } else if (packCheck) {
+          if (reply.length===32) return reply
+        } else if (msg[1]===3) {
+          if (td.decode(reply)==='DONE') return reply
+        } else if (reply.length===4 && reply[0]===0xda && reply[1]===msg[1] && reply[2]===msg[2]) {
+          return reply
+        }
       }
       if (await running()!==slot) throw Error('The running app changed. Reopen setup.')
-      if (listing && !retried && Date.now()-start>=8000) {
+      if ((listing || packCheck || fileCheck) && !retried && Date.now()-start>=8000) {
         retried = true
         await send(msg)
       }
     }
+    if (packCheck || fileCheck) throw Error('CMF Doom did not answer the data check within 30 seconds. Reopen Doom setup and reconnect.')
     if (listing) throw Error('Watch connected, but CMF GBC did not reply. Return to the four-game library and reconnect.')
     throw Error(pocket ? 'Return to the CMF GBC library and reconnect.' :
       'No response from setup. Check the watch and reconnect.')
@@ -166,7 +178,7 @@ async function chooseWatch() {
   }
 }
 
-export async function connect(onLost,{fixedFour=false}={}) {
+export async function connect(onLost,{fixedFour=false,connectionTimeout=15000}={}) {
   if (!globalThis.isSecureContext || !navigator.bluetooth?.requestDevice)
     throw Error('Use Chrome or Edge with Web Bluetooth on HTTPS or localhost.')
   const device = await chooseWatch().catch(err => {
@@ -190,7 +202,7 @@ export async function connect(onLost,{fixedFour=false}={}) {
   }
   device.addEventListener('gattserverdisconnected',()=>{close();onLost()},options)
   try {
-    const server = await timed(device.gatt.connect(),15000)
+    const server = await timed(device.gatt.connect(),connectionTimeout)
     const found = {}
     for (const service of await server.getPrimaryServices()) {
       for (const ch of await service.getCharacteristics()) {
