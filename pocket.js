@@ -1,4 +1,4 @@
-import {connect} from './channel.js?v=discover1'
+import {connect} from './channel.js?v=gbc32'
 import {cartridge,library,upload,remove,MAX} from './rom.js?v=arcade9'
 
 const el = id => document.getElementById('gbc-'+id)
@@ -104,7 +104,9 @@ el('connect').onclick=()=>run(async()=>{
     status('Watch disconnected. Open the library and reconnect.',true)
     render()
   },{fixedFour:true})
+  status('Checking the running watch app…')
   await link.identify(game)
+  status('Reading the CMF GBC library…')
   catalog=await library(link)
   const empty=catalog.slots.findIndex(item=>!item.size)
   selected=empty>=0?empty+1:1

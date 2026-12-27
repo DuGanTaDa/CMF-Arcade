@@ -90,7 +90,7 @@ export function receiver(request, nextEvent) {
         'Use a Watch Pro 2 or Watch 3 Pro with a compatible FMC loader.')
     const revision = view(stub).getUint32(1,true)
     // SDK install.slots expanded each model at a different stub revision.
-    slots = pocket ? 16 : revision >= (model===2 ? 26 : 29) ? 24 : revision>=8 ? 16 : 8
+    slots = revision >= (model===2 ? 26 : 29) ? 24 : revision>=8 ? 16 : 8
     const active = await running()
     const data = await request(INFO,Uint8Array.of(active))
     // The DWP4 handshake verifies the exact pack tag before any transfer.
@@ -119,12 +119,25 @@ export function receiver(request, nextEvent) {
   }
   async function ask(msg) {
     await send(msg)
-    const end=Date.now()+(pocket ? (msg[0]===68 ? 90000 : 8000) : 30000)
+    const listing = pocket && td.decode(msg)==='LIST'
+    const start = Date.now()
+    const end = start + (pocket && !listing ? (msg[0]===68 ? 90000 : 8000) : 30000)
+    let retried = false
     while(Date.now()<end) {
       const evt = await nextEvent()
-      if (evt && evt.length>2 && evt[1]===slot && (!pocket || td.decode(evt.slice(2,5))!=='GBC')) return evt.slice(2)
+      if (evt && evt.length>2 && evt[1]===slot) {
+        const tag = pocket ? td.decode(evt.slice(2,6)) : ''
+        // A delayed library reply can arrive after the retry has succeeded.
+        const staleList = !listing && (tag==='LIB8' || tag==='LIB6')
+        if (!tag.startsWith('GBC') && !staleList) return evt.slice(2)
+      }
       if (await running()!==slot) throw Error('The running app changed. Reopen setup.')
+      if (listing && !retried && Date.now()-start>=8000) {
+        retried = true
+        await send(msg)
+      }
     }
+    if (listing) throw Error('Watch connected, but CMF GBC did not reply. Return to the four-game library and reconnect.')
     throw Error(pocket ? 'Return to the CMF GBC library and reconnect.' :
       'No response from setup. Check the watch and reconnect.')
   }
