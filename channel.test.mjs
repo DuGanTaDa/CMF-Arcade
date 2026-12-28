@@ -60,7 +60,7 @@ import {readFileSync} from 'node:fs'
 
 test('One store package on both models with WP2 legacy support',async()=>{
   const gbc=JSON.parse(readFileSync(new URL('./catalog.json',import.meta.url))).find(x=>x.id==='pocket-gbc')
-  const header=readFileSync(new URL('./games/cmf-gbc-1.2.0.wp2app',import.meta.url))
+  const header=readFileSync(new URL('./games/cmf-gbc-1.4.2.wp2app',import.meta.url))
   const name=header.toString('ascii',8,32).replace(/\0+$/,'')
   for(const model of [1,2]) assert.equal(await fake(model,header.readUInt32LE(32),13,name).link.identify(gbc),13)
   assert.equal(await fake(1,27,13,'CMF GBC').link.identify(gbc),13)
