@@ -226,25 +226,33 @@ fn button(x: i16, y: i16, menu: bool) -> i32 {
             13
         };
     }
-    // Use the whole rim as a four-way pad. Auxiliary controls are confined
-    // to the four inner diagonals. A held contact keeps its original action.
     if unsafe { query(6) == 0 } {
         return 27;
+    }
+    crown_contact(x,y)
+}
+
+// panel.c places the 360 x 270 game image inside a black movement rim.
+fn crown_swipe(x:i16,y:i16,u:i16,v:i16) -> i32 {
+    let left = x-u;
+    let down = v-y;
+    if x>233 && y<233 && u<233 && v>233 && left>=90 && down>=90
+        && left*2>=down && down*2>=left {
+        9 // automap
+    } else if down.abs()>=100 && down.abs()>left.abs() {
+        if down>0 {32} else {27} // use, menu
+    } else if left>=100 && left>down.abs() {
+        unsafe {query(13)} // next weapon
+    } else {0}
+}
+
+fn crown_contact(x:i16,y:i16) -> i32 {
+    if (53..413).contains(&x) && (98..368).contains(&y) {
+        return 157;
     }
     let dx = i32::from(x) - 233;
     let dy = i32::from(y) - 233;
     let (ax, ay) = (dx.abs(), dy.abs());
-    if ax <= 55 && ay <= 55 {
-        return 157;
-    }
-    if (56..=116).contains(&ax) && (56..=116).contains(&ay) {
-        return match (dx < 0, dy < 0) {
-            (true, true) => 27,                    // menu
-            (false, true) => unsafe { query(13) }, // cycle
-            (true, false) => 9,                    // map
-            (false, false) => 32,                  // use
-        };
-    }
     if ax > ay {
         if dx < 0 {
             44
@@ -357,6 +365,14 @@ fn run(a: &'static Api) -> i32 {
     let mut paused = false;
     let mut help = false;
     let mut help_dirty = false;
+    let mut crown_touch = None;
+    let mut pending_contact = 0;
+    let mut contact_at = 0u32;
+    if !touch_only {
+        // SDK MOVES record. Older loaders still report release coordinates.
+        static MOVES: [u8;5] = [0x20,1,0,0,1];
+        (a.lv_submit)(MOVES.as_ptr(), MOVES.len());
+    }
     let mut edge_touch = None;
     let mut edge_key = 0;
     let mut due = a.now();
@@ -386,6 +402,8 @@ fn run(a: &'static Api) -> i32 {
             }
             match e.kind {
                 BUTTON if e.x == 1 => {
+                    crown_touch = None;
+                    pending_contact = 0;
                     edge_touch = None;
                     edge_key = 0;
                     count(10, 1);
@@ -397,6 +415,8 @@ fn run(a: &'static Api) -> i32 {
                 }
                 BUTTON => break,
                 PAUSE => {
+                    crown_touch = None;
+                    pending_contact = 0;
                     edge_touch = None;
                     edge_key = 0;
                     help_dirty = help;
@@ -428,7 +448,15 @@ fn run(a: &'static Api) -> i32 {
                     } else {
                         button(e.x, e.y, menu)
                     };
+                    crown_touch = None;
+                    pending_contact = 0;
                     edge_touch = None;
+                    if !touch_only && !menu && unsafe {query(6)==1} {
+                        crown_touch = Some((e.x,e.y));
+                        pending_contact = held;
+                        contact_at = a.now();
+                        held = 0;
+                    }
                     if live && (e.y < 98 || e.y >= 368) {
                         edge_touch = Some((e.x, e.y));
                         // Keep a neutral swipe origin between TURN L and TURN R.
@@ -448,6 +476,16 @@ fn run(a: &'static Api) -> i32 {
                     key_pending = true;
                     release_pending = false;
                 }
+                TOUCH_MOVE if crown_touch.is_some() => {
+                    if let Some((x,y)) = crown_touch {
+                        if x.abs_diff(e.x)>32 || y.abs_diff(e.y)>32 {
+                            pending_contact = 0;
+                            press(held,false);
+                            held = 0;
+                            key_pending = false;
+                        }
+                    }
+                }
                 TOUCH_MOVE if edge_touch.is_some() => {
                     if let Some((_, y)) = edge_touch {
                         if y.abs_diff(e.y) > 30 {
@@ -459,6 +497,16 @@ fn run(a: &'static Api) -> i32 {
                     }
                 }
                 TOUCH_UP => {
+                    if let Some((x,y)) = crown_touch.take() {
+                        let action = crown_swipe(x,y,e.x,e.y);
+                        if action!=0 || pending_contact!=0 {
+                            press(held,false);
+                            held = if action!=0 {action} else {pending_contact};
+                            press(held,true);
+                            key_pending = true;
+                        }
+                        pending_contact = 0;
+                    }
                     if let Some((x, y)) = edge_touch.take() {
                         let vertical = y.abs_diff(e.y) > x.abs_diff(e.x);
                         if vertical && y < 98 && e.y >= 320 {
@@ -535,6 +583,12 @@ fn run(a: &'static Api) -> i32 {
         frac += 1000;
         due = due.wrapping_add(frac / 35);
         frac %= 35;
+        // Quick taps fire on release. Stationary holds repeat after four tics.
+        if pending_contact!=0 && now.wrapping_sub(contact_at)>=115 {
+            held = pending_contact;
+            pending_contact = 0;
+            press(held,true);
+        }
         let mark = a.now();
         unsafe { tick() }
         count(4, 1);

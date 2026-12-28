@@ -15,7 +15,7 @@ rustup component add llvm-tools
 uv run --no-project --python 3.12 --with ziglang==0.13.0 --with pyelftools==0.33 python -B build_app.py --output "CMF Doom.wp2app"
 ~~~
 
-Revision 11 includes Crown and Touch Only controls and guarded boost renewal. For debugging, --debug-elf PATH saves an uncompressed local ELF.
+Revision 12 includes Crown and Touch Only controls and guarded boost renewal. For debugging, --debug-elf PATH saves an uncompressed local ELF.
 The build reads the local CMF Arcade pack when available, otherwise it fetches the 40 data banks from CMF Arcade. It
 checks bank hashes and a pinned SHA-256 before reconstructing the IWAD
 in memory. It derives tables and instrument settings, compiles the C and

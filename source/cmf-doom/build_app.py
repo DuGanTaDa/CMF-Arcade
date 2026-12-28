@@ -53,7 +53,7 @@ def download(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sdk', type=Path, default=ROOT/'vendor/sdk')
-    parser.add_argument('--revision', type=int, choices=(11,), default=11)
+    parser.add_argument('--revision', type=int, choices=(12,), default=12)
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument('--output', type=Path)
     target.add_argument('--assembly', type=Path, help='Emit a relocatable image for FMC Cargo')
