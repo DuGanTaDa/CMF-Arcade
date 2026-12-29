@@ -129,8 +129,12 @@ body:has(#gbc-tab[aria-pressed=true]) #device i {border-radius:50%}
   position:relative;isolation:isolate;overflow:hidden;background:#0d0e12;
   min-height:clamp(430px,45vw,565px);padding:84px 5% 56px;display:flex;align-items:center
 }
+.film-grain {
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url(doom-grain.jpg) repeat;mix-blend-mode:overlay;opacity:.36
+}
 .hero::before,.hero::after {position:absolute;content:"";inset:0;pointer-events:none}
-.hero::before {left:17%;right:-17%;background:url(dooml.png) center 55%/cover no-repeat;z-index:-2}
+.hero::before {left:17%;right:-17%;background:url(doom-landscape.jpg) center 55%/cover no-repeat;z-index:-2}
 .hero::after {
   background:linear-gradient(90deg,#0d0e12 17%,#0d0e12c9 30%,transparent 55%),
     linear-gradient(0deg,#090a0da8,transparent 22%);z-index:-1
@@ -144,7 +148,7 @@ body:has(#gbc-tab[aria-pressed=true]) #device i {border-radius:50%}
 }
 #secondary {text-transform:uppercase}
 #primary,#controls-title,#doom-panel h4,#doom-panel .manual h3,#doom-panel .download {
-  font-family:"Google Sans",sans-serif;font-weight:600;letter-spacing:-.015em
+  font-family:var(--display);font-weight:600;letter-spacing:-.015em
 }
 #controls-title {font-size:28px;letter-spacing:-.035em}
 #primary {
@@ -235,7 +239,7 @@ body:has(#gbc-tab[aria-pressed=true]) dialog {background:var(--bg)}
   #device {font-size:11px;max-width:108px;gap:6px}
   body:has(#doom-tab[aria-pressed=true]) #device {font-size:10px;letter-spacing:0}
   .hero {display:block;min-height:0;padding:0;background:#090a0c}
-  .hero::before {inset:0 0 auto;aspect-ratio:9/16;background-image:url(doomp.png)}
+  .hero::before {inset:0 0 auto;aspect-ratio:9/16;background-image:url(doom-portrait.jpg)}
   .hero::after {inset:0 0 auto;aspect-ratio:9/16;background:linear-gradient(0deg,#090a0c,transparent 21%)}
   .copy {width:100%;padding:0 6% 7%;text-align:center}
   .hero h2 {width:73%;margin:0 auto;height:auto;aspect-ratio:0.398;padding-top:3%}
@@ -259,4 +263,25 @@ body:has(#gbc-tab[aria-pressed=true]) dialog {background:var(--bg)}
   #gbc-slots {grid-template-columns:1fr}
   dialog {padding:20px}
   h3 {font-size:23px}
+}
+@media (max-width:730px) and (orientation:portrait) {
+  .hero {--scene:min(106vw,49svh,490px)}
+  .film-grain,.hero::before,.hero::after {height:var(--scene);aspect-ratio:auto}
+  .hero::before {
+    width:calc(var(--scene)*.61875);margin-inline:auto;
+    background-size:100% 110%;background-position:center 64%;
+    mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)
+  }
+  .hero::after {background:linear-gradient(0deg,#090a0c,transparent 13%)}
+  .hero h2 {height:var(--scene);aspect-ratio:auto;padding-top:0;width:calc(var(--scene)*.39)}
+  #description {margin:5px 0 14px;font-size:15px}
+  .copy {padding-bottom:18px}
+}
+
+@media (max-width:360px) and (orientation:portrait) {
+  body:has(#doom-tab[aria-pressed=true]) .brand {font-size:16px;gap:4px}
+  body:has(#doom-tab[aria-pressed=true]) #help {font-size:12px;padding:0}
+  #description {font-size:13px}
+  #primary {font-size:15px;gap:8px;padding:0 33px}
+  #primary svg:last-child {right:12px}
 }
