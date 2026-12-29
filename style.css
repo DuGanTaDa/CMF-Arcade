@@ -235,7 +235,8 @@ body:has(#gbc-tab[aria-pressed=true]) dialog {background:var(--bg)}
   #help {grid-area:1/2;font-size:13px}
   .game-picker {grid-column:1/-1}
   .game-picker button {min-height:36px;font-size:13px;padding:0 12px}
-  .intro,body:has(#gbc-tab[aria-pressed=true]) .intro {position:absolute;top:-47px;left:auto;right:0;padding:0;border:0}
+  main {display:flow-root}
+  .intro,body:has(#gbc-tab[aria-pressed=true]) .intro {position:absolute;top:-35px;transform:translateY(-50%);left:auto;right:0;padding:0;border:0}
   #device {font-size:11px;max-width:108px;gap:6px}
   body:has(#doom-tab[aria-pressed=true]) #device {font-size:10px;letter-spacing:0}
   .hero {display:block;min-height:0;padding:0;background:#090a0c}
