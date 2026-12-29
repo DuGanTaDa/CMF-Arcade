@@ -27,7 +27,7 @@ function home(message='') {
   el('device').className=''
   el('connection').textContent='Watch disconnected'
   el('progress').hidden=true
-  el('description').textContent='Install game data once, then play offline on your watch.'
+  el('description').textContent='Open CMF Doom on your watch.'
   if (!available) return show('busy','Unavailable','','Game data is unavailable. Reload the page to try again.')
   show('home','Connect watch','',message)
 }
@@ -49,7 +49,7 @@ async function start() {
     if(run!==generation)return
     el('device').className='active'
     el('connection').textContent='Watch connected'
-    el('description').textContent=mb(total)+' of game data for offline play.'
+    el('description').textContent=mb(total)+' of game data'
 
     show('ready','Install data','Disconnect','Keep the game setup screen open.')
   } catch(err) {
@@ -134,18 +134,6 @@ window.addEventListener('pagehide',()=>home())
 main.disabled=true
 try {
   const catalog=await (await get('catalog.json?v=9')).json()
-  const previews=el('previews')
-  for (const item of catalog.filter(item=>!item.app)) {
-    const card=document.createElement('li')
-    card.className=item.id
-    const title=document.createElement('h4')
-    title.textContent=item.title
-    const status=document.createElement('span')
-    status.textContent='Planned'
-    card.append(status,title)
-    previews.append(card)
-  }
-  el('upcoming').hidden=!previews.childElementCount
   game=catalog.find(g=>g.id==='doom')
   setupPocket(catalog.find(item=>item.id==='pocket-gbc'))
   validate(await (await get(game.pack+'manifest.json')).json())

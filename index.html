@@ -5,35 +5,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101013">
 <title>CMF Arcade · Game installer</title>
-<link rel="stylesheet" href="./style.css?v=doom-r5">
+<link rel="stylesheet" href="./style.css?v=watch5">
 <link rel="icon" href="./logo.svg">
-<script type="module" src="./app.js?v=doom-sync1"></script>
+<script type="module" src="./app.js?v=edition2"></script>
 </head>
 <body>
-<header><nav><div class="brand"><img src="./logo.svg" alt="" width="38" height="38">CMF Arcade</div>
-<button id="help"><span>?</span> Setup guide</button></nav></header>
-<main>
-<div class="intro"><h1>Games</h1><div id="device"><i></i><span id="connection">Watch disconnected</span></div></div>
-<div class="game-picker" role="group" aria-label="Choose game">
+<header><nav><div class="game-picker" role="group" aria-label="Choose game">
 <button id="doom-tab" aria-controls="doom-panel" aria-pressed="true">DOOM</button>
 <button id="gbc-tab" aria-controls="gbc-panel" aria-pressed="false" disabled>CMF GBC</button>
 </div>
+<h1 class="brand"><img src="./logo.svg" alt="" width="38" height="38">CMF Arcade</h1>
+<button id="help"><span>?</span> Setup guide</button></nav></header>
+<main>
+<div class="intro"><div id="device"><i></i><span id="connection">Watch disconnected</span></div></div>
 <div id="doom-panel">
 <section class="hero" aria-label="DOOM installer">
-<div class="landscape"></div><img class="watch" src="./watch.svg" alt="Illustration of a round watch showing a pixel art fortress">
 <div class="copy">
-<h2>DOOM</h2>
-<p id="description">Install game data once, then play offline on your watch.</p>
+<h2><img src="./doom-symbol.jpg" alt="DOOM"></h2>
+<p id="description">Open CMF Doom on your watch.</p>
 <div id="progress" hidden><div class="row"><span id="stage"></span><strong id="percent"></strong></div>
 <progress max="100" value="0" aria-label="Installation progress"></progress><div id="size"></div></div>
 <div id="actions">
-<button id="primary" disabled><span id="action">Connect watch</span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button id="primary" disabled>
+<svg class="bluetooth" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6L17 17L11 22V2L17 7L5 18"/></svg><span id="action">Connect watch</span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
 <button id="secondary" hidden></button></div>
 <div id="notice" role="status"></div>
 </div></section>
 <section class="manual" aria-labelledby="manual-title">
-<div><h3 id="manual-title">CMF Doom · Revision 12</h3>
-<p>Use the same app and game data on Watch Pro 2 and Watch 3 Pro. WP3 support is experimental and requires an FMC loader with app memory, file access and direct display. Update in the same slot to keep your data.</p>
+<div><h3 id="manual-title">Watch app <small>r12</small></h3>
+<p>Watch Pro 2 &amp; Watch 3 Pro (experimental)</p>
 <p class="doom-source"><a href="./source/cmf-doom-r12.zip" download>Source code (ZIP)</a><a href="./source/cmf-doom/COPYING.txt">GPLv2</a><a href="./source/cmf-doom/NOTICE.txt">Notices</a></p></div>
 <div class="manual-actions"><a class="download" href="./games/CMF%20Doom.wp2app?v=12" download="CMF Doom.wp2app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download CMF Doom</a>
 <button id="how" aria-haspopup="dialog">How to install</button></div>
@@ -41,11 +41,11 @@
 <section class="controls" aria-labelledby="controls-title">
 <div class="instructions">
 <h3 id="controls-title">DOOM controls</h3>
-<p>Choose a control mode when you open the game.</p>
+<p>Choose your controls at launch.</p>
 <h4>Touch Only</h4>
 <p>Use the left edge to move forward or back, the right edge to strafe, and the bottom arrows to turn. Tap the center to fire. Tap the top left to use a door or switch and the top right to change weapons.</p>
 <p>Swipe up from the bottom for the map. Swipe down from the top for help, then tap Doom Menu. Use the left arrows to navigate, tap the center to select and tap the top to go back.</p>
-<h4>Crown Controls (diagram)</h4>
+<h4>Crown Controls</h4>
 <p>Tap the title screen to start. Turn the crown to scroll through menus, tap the center to select, or tap the top edge to go back.</p>
 <dl>
 <div><dt>Move</dt><dd>Hold the top or bottom edge to move forward or back. Hold the left or right edge to strafe.</dd></div>
@@ -61,19 +61,33 @@
 </section>
 </div>
 <section id="gbc-panel" aria-label="CMF GBC" hidden>
-<div class="gbc-hero">
-  <div>
-    <h2>CMF <span>GBC</span></h2>
-    <p id="gbc-guide">Open the CMF GBC library on your watch, then connect over Bluetooth.</p>
-    <button id="gbc-connect" disabled>Connect watch</button>
-  </div>
-  <div class="gbc-watch"><img src="./pocket.png?v=19" alt="CMF GBC running Dawn with A and B on the left and arrows on the right"></div>
-</div>
+<h2 class="gbc-title" aria-label="CMF GBC">
+<svg viewBox="0 0 1152 242" fill="currentColor" aria-hidden="true">
+<defs><path id="letter-c" d="M174 95H119Q116 40 91 40Q56 40 56 121T91 202Q116 202 119 147H174Q169 241 90 241Q1 241 1 121T90 1Q169 1 174 95Z"/></defs>
+<use href="#letter-c"/>
+<path d="M187 5H261L282 143H287L308 5H382V237H335V56H331L311 186H257L238 56H234V237H187Z"/>
+<path d="M399 5H546V49H453V105H534V149H453V237H399Z"/>
+<path d="M780 84H726Q722 40 695 40Q658 40 658 123T695 202Q725 202 727 151H691V110H780V237H743L740 214Q723 241 683 241Q602 241 602 121T694 1Q772 1 780 84Z"/>
+<path fill-rule="evenodd" d="M796 5H890Q957 5 957 65Q957 105 923 117Q964 127 964 173Q964 237 896 237H796ZM850 46V98H878Q903 98 903 72T878 46ZM850 139V196H884Q909 196 909 167T884 139Z"/>
+<use href="#letter-c" x="977"/>
+</svg></h2>
 <div class="gbc-library">
+  <section class="pair">
+    <h3>Watch</h3>
+    <picture class="gbc-photo">
+        <source media="(max-width: 730px)" srcset="./gbcp.png">
+        <img src="./gbcl.png" alt="" draggable="false">
+      </picture>
+    <p id="gbc-guide">Open the GBC library on your watch.</p>
+    <button id="gbc-connect" disabled>Connect watch</button>
+  </section>
   <section>
     <h3>Game cartridge</h3>
     <button id="gbc-drop">
-      <span class="cartridge" aria-hidden="true"></span>
+      <picture class="gbc-photo">
+        <source media="(max-width: 730px)" srcset="./romp.png">
+        <img src="./roml.png" alt="" draggable="false">
+      </picture>
       <strong id="gbc-filename">Drop a ROM or browse</strong>
       <small id="gbc-details">.gb or .gbc · up to 8 MiB</small>
     </button>
@@ -88,9 +102,9 @@
   <p id="gbc-status" role="status"></p>
 </div>
 <section class="manual">
-  <div><h3>CMF GBC · Version 1.4.2</h3>
-  <p>Supports Watch Pro 2 and Watch 3 Pro (experimental). Pause and open Settings to adjust volume (zero enables Fast mute), choose a graphics mode or show performance metrics. Both modes fill the game area. Large ROMs may take longer to open the first time while the watch prepares a cache using spare storage.</p></div>
-  <div class="manual-actions"><a class="download" href="./games/cmf-gbc-1.4.2.wp2app" download="CMF GBC.wp2app">Download CMF GBC</a>
+  <div><h3>Watch app <small>v1.4.2</small></h3>
+  <p>Watch Pro 2 &amp; Watch 3 Pro (experimental)</p></div>
+  <div class="manual-actions"><a class="download" href="./games/cmf-gbc-1.4.2.wp2app" download="CMF GBC.wp2app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download CMF GBC</a>
   <button id="gbc-how" aria-haspopup="dialog">How to install</button></div>
 </section>
 <section class="controls">
@@ -101,21 +115,18 @@
       <div><dt>Move</dt><dd>Turn the crown for left and right. Tap or hold the arrows on the right for up and down.</dd></div>
       <div><dt>Actions</dt><dd>Tap A or B on the left. In Crown Controls, Select and Start sit below the game.</dd></div>
       <div><dt>Touch Only</dt><dd>Pause and choose Controls → Touch Only. Left and Right move to the bottom and Select and Start move to the top. Swipe down from the top edge to pause.</dd></div>
-      <div><dt>Graphics</dt><dd>Scanline 2× draws alternate rows. Full 2× draws every row at the same size.</dd></div>
+      <div><dt>Graphics</dt><dd>In Settings, choose Scanline 2× for alternate rows or Full 2× for every row. You can also show performance metrics or set volume to zero for Fast mute.</dd></div>
       <div><dt>Save</dt><dd>Pause with Menu in Crown Controls or swipe down in Touch Only to save, load or return to the library. Battery saves are written when you pause.</dd></div>
     </dl>
   </div>
   <img class="gbc-screen" src="./starfall.png?v=19" alt="Starfall paddle and falling star in CMF GBC">
 </section>
 </section>
-<section id="upcoming" aria-labelledby="upcoming-title" hidden>
-<h3 id="upcoming-title">Upcoming games</h3>
-<ul id="previews"></ul>
-</section>
+
 </main>
 <dialog id="guide" aria-labelledby="guide-title"><form method="dialog"><button aria-label="Close">×</button></form>
 <h3 id="guide-title">Set up CMF Doom</h3>
-<p>Already installed CMF Doom? Skip to <b>Install game data</b>.</p>
+<p>Updating? Install in the same slot to keep your data. If CMF Doom is already on your watch, skip to <b>Install game data</b>.</p>
 <h4>Install the watch app manually</h4>
 <p>Use FMC-compatible firmware and the App Loader for your Watch Pro 2 or Watch 3 Pro. WP3 needs the loader update with direct display, app memory and file access. Speaker output also requires audio support. If your watch still uses stock firmware, start with the <a href="https://fmc.tools/apps" target="_blank" rel="noopener noreferrer">FMC Apps setup guide</a>.</p>
 <a class="download" href="./games/CMF%20Doom.wp2app?v=12" download="CMF Doom.wp2app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download CMF Doom</a>
@@ -135,12 +146,12 @@
 <form method="dialog"><button aria-label="Close">×</button></form>
 <h3 id="gbc-help-title">Set up CMF GBC</h3>
 <p>Use a Watch Pro 2 or Watch 3 Pro with an FMC-compatible loader. Watch 3 Pro requires CMF GBC 1.2.0 or later and a loader with direct display, app memory and file access. If you use v27 on Watch Pro 2, you can keep it and your saved games. See the <a href="https://fmc.tools/apps" target="_blank" rel="noopener noreferrer">FMC Apps setup guide</a> for firmware requirements.</p>
-<a class="download" href="./games/cmf-gbc-1.4.2.wp2app" download="CMF GBC.wp2app">Download CMF GBC</a>
+<a class="download" href="./games/cmf-gbc-1.4.2.wp2app" download="CMF GBC.wp2app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download CMF GBC</a>
 <ol>
 <li>Close Nothing X and connect to <a href="https://fmc.tools/" target="_blank" rel="noopener noreferrer">FMC</a> in Chrome or Edge.</li>
 <li>Choose Developer → Local build → Pick a file. Select CMF GBC.wp2app and install it. Close the FMC tab.</li>
 <li>Leave Apps → CMF GBC open on the watch library. Close the FMC tab and Nothing X, then select Connect watch in CMF Arcade. If your watch is missing on Android, go to Settings → Apps → Nothing X → Force stop and try again.</li>
-<li>Choose a .gb or .gbc ROM and a slot. Keep both screens open until the upload is verified. Removing a ROM keeps its saves.</li>
+<li>Choose a .gb or .gbc ROM and a slot. Keep both screens open until the upload is verified. Large ROMs may take longer to open the first time while the watch builds a cache. Removing a ROM keeps its saves.</li>
 </ol>
 <a href="./TotalGB-LICENSE.txt">TotalGB license</a> · <a href="./SDK-LICENSE.txt">SDK license</a>
 </dialog>
